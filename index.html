@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Timer">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Kalam:wght@400;700&family=Space+Grotesk:wght@500;700&family=Archivo:wght@600;800&family=Orbitron:wght@600;800&family=Rajdhani:wght@500;700&family=Tilt+Neon&family=Rye&family=IM+Fell+English&family=Cinzel:wght@600;700&family=Almendra:wght@400;700&family=Cormorant+Garamond:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Kalam:wght@400;700&family=Space+Grotesk:wght@500;700&family=Archivo:wght@600;800&family=Orbitron:wght@600;800&family=Rajdhani:wght@500;700&family=Tilt+Neon&family=Rye&family=IM+Fell+English&family=Cinzel:wght@600;700&family=Almendra:wght@400;700&family=Cormorant+Garamond:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&family=Baloo+2:wght@600;800&display=swap">
 <style>
 /* VOICE everyday classroom tool, readable from the last row
    IDEA a wall clock's time field: the coloured area drains away as the phase runs out
@@ -24,7 +24,7 @@
    LAYOUT bar with gear on top, stage fills the screen, phase strip and controls below */
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;background:var(--bg);color:var(--ink);font:16px/1.45 var(--tf);overflow:hidden;transition:background .4s}
+body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--bg);color:var(--ink);font:16px/1.45 var(--tf);overflow:hidden;transition:background .4s}
 [data-style=tafel]{--bg:#1d3530;--panel:#264640;--ink:#f3efe2;--soft:#b9c9bf;--line:#3d5f57;--df:"Fredoka",system-ui,sans-serif;--tf:"Kalam","Comic Sans MS",cursive;--c1:#f2d46b;--c2:#8cc8e8;--c3:#f29c9c;--c4:#a8d8a0;--c5:#d7b8f0;--warn:#ff8a5c;--mix:30%}
 [data-style=nacht]{--bg:#0b0e13;--panel:#151a22;--ink:#f5f7fa;--soft:#94a0b2;--line:#252d3a;--df:"Space Grotesk",system-ui,sans-serif;--tf:"Space Grotesk",system-ui,sans-serif;--c1:#ff6b4a;--c2:#2fc6b4;--c3:#7c8cff;--c4:#f5c542;--c5:#e86bb0;--warn:#ff3b3b;--mix:38%}
 [data-style=papier]{--bg:#ffffff;--panel:#f2f2ef;--ink:#111111;--soft:#5d5d5a;--line:#d9d9d4;--df:"Archivo",system-ui,sans-serif;--tf:"Archivo",system-ui,sans-serif;--c1:#ffc21a;--c2:#3f86ff;--c3:#ff5a3d;--c4:#1fae6a;--c5:#b06bff;--warn:#e0261b;--mix:42%}
@@ -34,6 +34,10 @@ body{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;background:var
 [data-style=fantasy]{--bg:#102219;--panel:#1b3326;--ink:#f4e9c8;--soft:#bfb38d;--line:#2f4a3a;--df:"Cinzel",Georgia,serif;--tf:"Almendra",Georgia,serif;--c1:#e2b84f;--c2:#6fb3d9;--c3:#d9705a;--c4:#9fd07a;--c5:#c49be8;--warn:#ff6a3d;--mix:30%;--glow:0 3px 18px #000a}
 [data-style=magie]{--bg:#170d2e;--panel:#241646;--ink:#fbf3ff;--soft:#b6a5d6;--line:#3a2766;--df:"Cormorant Garamond",Georgia,serif;--tf:"Cormorant Garamond",Georgia,serif;--c1:#ffd36e;--c2:#7fd6ff;--c3:#ff8fd1;--c4:#9dffcf;--c5:#b48cff;--warn:#ff5c8a;--mix:26%;--glow:0 0 28px #b48cffaa}
 [data-style=anim]{--bg:#bfe6f5;--panel:#ffffffd0;--ink:#24382a;--soft:#4a6150;--line:#94c3d4;--df:"Zen Maru Gothic",system-ui,sans-serif;--tf:"Zen Maru Gothic",system-ui,sans-serif;--c1:#f6b74a;--c2:#4f9fd8;--c3:#e9746a;--c4:#6cba5c;--c5:#a98bd6;--warn:#d9382b;--mix:40%;--glow:0 3px 0 #ffffffb0}
+[data-style=winter]{--bg:#16324f;--panel:#1f4166;--ink:#f4f9ff;--soft:#a9c1da;--line:#30577f;--df:"Baloo 2",system-ui,sans-serif;--tf:"Baloo 2",system-ui,sans-serif;--c1:#9fd3ff;--c2:#ffd27a;--c3:#ff9fb2;--c4:#a8e6cf;--c5:#c3b5ff;--warn:#ff4d6d;--mix:28%;--glow:0 3px 14px #0a1a2bcc}
+[data-style=fruehling]{--bg:#e8f6e1;--panel:#ffffffcc;--ink:#1f3d26;--soft:#4b6b52;--line:#b9dcb0;--df:"Baloo 2",system-ui,sans-serif;--tf:"Baloo 2",system-ui,sans-serif;--c1:#ff8fbf;--c2:#5ab4dc;--c3:#ffa94d;--c4:#4caf50;--c5:#a98bd6;--warn:#d9363e;--mix:36%;--glow:0 3px 0 #ffffffb0}
+[data-style=sommer]{--bg:#9fdcf5;--panel:#ffffffcc;--ink:#2b2110;--soft:#5b4b2c;--line:#7cc3dd;--df:"Baloo 2",system-ui,sans-serif;--tf:"Baloo 2",system-ui,sans-serif;--c1:#ff7f50;--c2:#1a8fc0;--c3:#ffc93c;--c4:#2fa36b;--c5:#b06bff;--warn:#d62839;--mix:36%;--glow:0 3px 0 #ffffffb0}
+[data-style=herbst]{--bg:#2e2219;--panel:#3d2d21;--ink:#fbeedd;--soft:#cdb59a;--line:#5a4331;--df:"Baloo 2",system-ui,sans-serif;--tf:"Baloo 2",system-ui,sans-serif;--c1:#f2a33a;--c2:#7fb3a5;--c3:#e0604f;--c4:#c9b458;--c5:#b07cc6;--warn:#ff5a36;--mix:30%;--glow:0 3px 14px #000a}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -48,7 +52,7 @@ button{cursor:pointer}
 .gear{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center}
 .gear svg{width:26px;height:26px;transition:transform .4s}
 .gear:hover svg{transform:rotate(60deg)}
-.stage{--cur:var(--base);position:relative;display:grid;place-items:center;overflow:hidden;padding:12px 16px;transition:background 2s}
+.stage{touch-action:none;--cur:var(--base);position:relative;display:grid;place-items:center;overflow:hidden;padding:12px 16px;transition:background 2s}
 .stage.warn{--cur:var(--warn)}
 .w{opacity:0;transition:opacity 3s}
 .stage.warn .w{opacity:1}
@@ -74,6 +78,14 @@ button{cursor:pointer}
 [data-style=magie] .stage.warn .digits{animation:aura 1.6s ease-in-out infinite}
 @keyframes aura{50%{text-shadow:0 0 40px #ff5c8a,0 0 90px #ff8fd1}}
 .puff{transform-box:fill-box;transform-origin:center}
+.fall{transform-box:fill-box;transform-origin:center;animation:fall var(--d) linear infinite;animation-delay:var(--dl);animation-play-state:paused}
+.run .fall{animation-play-state:running}
+@keyframes fall{from{transform:translate(0,-60px) rotate(0)}to{transform:translate(var(--sx),960px) rotate(var(--r))}}
+.stage.warn .fall{animation-duration:calc(var(--d) * .35)}
+.wave{transform-box:fill-box}
+.run .wave{animation:wave 6s ease-in-out infinite}
+@keyframes wave{50%{transform:translateX(40px)}}
+[data-style=herbst] .stage.warn .fall{animation-duration:calc(var(--d) * .3)}
 .stage.warn .puff{animation:puff 3s ease-out infinite}
 @keyframes puff{from{transform:translateY(40px) scale(.6);opacity:.9}to{transform:translateY(-160px) scale(1.6);opacity:0}}
 .deco,.deco svg{position:absolute;inset:0;width:100%;height:100%}
@@ -108,10 +120,13 @@ button{cursor:pointer}
 .ctl button svg{width:22px;height:22px}
 .ctl .go{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:150px;font-weight:700;font-size:18px}
 .ctl .gap{width:1px;height:32px;background:var(--line)}
-dialog{border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);padding:22px;width:min(560px,94vw);max-height:90svh;overflow:auto;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);padding:0 22px 22px;width:min(560px,94vw);max-height:90svh;overflow:auto;box-shadow:0 24px 70px rgba(0,0,0,.4)}
 dialog.wide{width:min(820px,94vw)}
 dialog::backdrop{background:rgba(0,0,0,.55)}
-dialog h2{margin:0 0 14px;font:700 28px/1.1 var(--df)}
+dialog h2{margin:0;font:700 28px/1.1 var(--df)}
+.dh{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -22px 14px;padding:14px 16px 14px 22px;background:var(--bg);border-bottom:1px solid var(--line)}
+.x{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:22px;line-height:1;display:grid;place-items:center}
+.x:hover{background:var(--ink);color:var(--bg)}
 dialog h3{margin:22px 0 10px;font:700 19px/1.2 var(--df)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) 150px 84px 44px;gap:8px;margin-bottom:8px;align-items:center}
 .row input,.row select{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 10px;width:100%}
@@ -142,6 +157,7 @@ dialog h3{margin:22px 0 10px;font:700 19px/1.2 var(--df)}
 .plans{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .plans select{flex:1 1 220px;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 10px}
 .plans button,.demo{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 14px}
+.meth{padding:10px;border-radius:12px;background:color-mix(in srgb,var(--c1) 14%,transparent)}
 .pname{display:grid;gap:4px;margin-bottom:14px;font-size:15px}
 .pname input,.row .t{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 10px;width:100%}
 .row{grid-template-columns:minmax(0,1fr) 150px 84px 44px 44px 44px!important;padding:10px;border-radius:12px;background:color-mix(in srgb,var(--panel) 60%,transparent)}
@@ -169,12 +185,48 @@ textarea{width:100%;font:16px/1.5 var(--tf);border:1px solid var(--line);border-
 .big{font:600 clamp(30px,6vw,84px)/1.05 var(--df);text-shadow:var(--glow,none)}
 .who{font:700 clamp(54px,13vw,200px)/1 var(--df);text-shadow:var(--glow,none);overflow-wrap:anywhere;max-width:92vw}
 .who.spin2{opacity:.6}
+.who.small{font-size:clamp(34px,6vw,90px);min-height:1em}
+.rpanel{flex-direction:column;gap:8px}
+.rpanel .prow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.rvsel{justify-content:center}
+.wheel{width:min(56svh,84vw);aspect-ratio:1}
+.wheel svg{width:100%;height:100%;overflow:visible}
+.wheel text{fill:#141414;font-family:var(--tf);font-weight:700;paint-order:stroke;stroke:#ffffffa0;stroke-width:1.2px}
+.wheel path,.wheel circle{stroke:var(--bg);stroke-width:.8}
+.dice{display:flex;flex-wrap:wrap;gap:clamp(12px,2.5vw,32px);justify-content:center}
+.die{width:min(20vw,30svh,200px);height:auto;filter:drop-shadow(0 8px 18px #0005);transition:transform .08s}
+.shake2 .die:nth-child(odd){transform:rotate(-12deg) translateY(-6px)}
+.shake2 .die:nth-child(even){transform:rotate(10deg) translateY(4px)}
+.coin{position:relative;width:min(40svh,60vw);aspect-ratio:1;transform-style:preserve-3d}
+.coin div{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font:800 clamp(30px,6vw,70px) var(--df);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:radial-gradient(circle at 35% 30%,#fff6c8,#f2c94c 45%,#b8860b);color:#5a4200;box-shadow:inset 0 0 0 10px #d4a72c,inset 0 0 0 14px #fff3}
+.coin .cb{transform:rotateY(180deg);background:radial-gradient(circle at 35% 30%,#f4f4f4,#c9ccd1 45%,#7d838c);color:#2f3338;box-shadow:inset 0 0 0 10px #a7adb6,inset 0 0 0 14px #fff3}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;width:min(1200px,94vw);max-height:100%;overflow:auto;text-align:left}
 .groups div{padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 30%,var(--bg));border:2px solid var(--c)}
 .groups b{display:block;font:700 20px var(--df);margin-bottom:4px}
 .groups span{display:block;font-size:clamp(17px,1.6vw,22px);line-height:1.35}
 .banner{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:3;padding:12px 26px;border-radius:16px;background:var(--ink);color:var(--bg);font:700 clamp(22px,3vw,40px)/1.1 var(--df);white-space:nowrap;box-shadow:0 10px 40px #0006}
-.stage.nofield .field{display:none}
+.stage.nofield .field,.stage.nofield .vis{display:none!important}
+.vis{display:none}
+.vsel{display:inline-flex}
+.stage.v-ring .field,.stage.v-sand .field{display:none}
+.stage.v-ring .vis{display:block;position:absolute;inset:3% 3%}
+.stage.v-ring .vis svg{width:100%;height:100%}
+.stage.v-ring .digits{font-size:min(11vw,17svh)}
+.stage.v-ring .phase{font-size:clamp(18px,2.4vw,30px)}
+.stage.v-ring .task{font-size:clamp(15px,1.6vw,20px);max-width:min(38ch,60vw)}
+.stage.v-ring .sub{font-size:clamp(13px,1.3vw,17px);max-width:min(44ch,62vw)}
+.stage.v-sand{display:flex;align-items:center;justify-content:center;gap:clamp(16px,4vw,72px)}
+.stage.v-sand .vis{display:block;position:relative;height:min(82%,600px);aspect-ratio:100/160;flex:none}
+.stage.v-sand .vis svg{width:100%;height:100%}
+.stage.v-sand .digits{font-size:min(15vw,30svh)}
+.stage.v-sand .inner{flex:0 1 auto}
+@media(max-width:700px){.stage.v-sand{flex-direction:column;gap:6px}.stage.v-sand .vis{height:30%}}
+.stream{stroke-dasharray:4 6;animation:stream .5s linear infinite;animation-play-state:paused}
+.run .stream{animation-play-state:running}
+@keyframes stream{to{stroke-dashoffset:-20}}
+.toast{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;padding:10px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 18px var(--tf);opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:.92}
 .helpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:8px 28px}
 .helpgrid h3{margin-top:6px}
 .helpgrid p{margin:0 0 10px;font-size:16px}
@@ -191,9 +243,21 @@ textarea{width:100%;font:16px/1.5 var(--tf);border:1px solid var(--line);border-
 .cloud{transform-box:fill-box}
 .run .cloud{animation:drift 60s linear infinite}
 @keyframes drift{from{transform:translateX(-60px)}50%{transform:translateX(60px)}to{transform:translateX(-60px)}}
-:fullscreen .top,:fullscreen .note{display:none}
+/* Vollbild wie bei Videoplayern: Menüs schweben und blenden sich aus */
+body.imm{grid-template-rows:minmax(0,1fr)}
+body.imm .top,body.imm #dock{position:fixed;left:0;right:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .4s,transform .4s}
+body.imm .top{top:0}
+body.imm #dock{bottom:0;border-top:1px solid var(--line)}
+body.imm .note{display:none}
+body.imm.idle .top{opacity:0;transform:translateY(-100%);pointer-events:none}
+body.imm.idle #dock{opacity:0;transform:translateY(100%);pointer-events:none}
+body.imm.idle,body.imm.idle *{cursor:none}
+body.imm .stage{grid-row:1/-1}
+body.imm .stage:not(.v-ring):not(.v-sand) .digits{font-size:min(28vw,50svh)}
+body.imm .stage.v-sand .digits{font-size:min(18vw,38svh)}
+body.imm .stage.v-ring .digits{font-size:min(13vw,21svh)}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 72px 44px 44px 44px!important}.row select{grid-column:1/-1;grid-row:2}.ctl .gap{display:none}.top h1{flex:1}.top .seg{order:3;width:100%}}
-@media(prefers-reduced-motion:reduce){.field{transition:none}.stage.warn .digits,.stage.warn .phase,.stage.warn,.tw,.run .spin,.run .cloud,.stage.warn .puff{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.field{transition:none}.stage.warn .digits,.stage.warn .phase,.stage.warn,.tw,.run .spin,.run .cloud,.stage.warn .puff,.fall,.run .wave{animation:none!important}}
 </style>
 </head>
 <body data-style="tafel">
@@ -215,6 +279,8 @@ textarea{width:100%;font:16px/1.5 var(--tf);border:1px solid var(--line);border-
 <main class="stage" id="stage">
   <div class="deco" id="deco"></div>
   <div class="field" id="field"></div>
+  <div class="vis" id="vis" aria-hidden="true"></div>
+  <div class="toast" id="toast" aria-live="polite"></div>
   <div class="alt hide" id="alt"></div>
   <div class="banner hide" id="banner"></div>
   <div class="inner" id="inner">
@@ -225,7 +291,7 @@ textarea{width:100%;font:16px/1.5 var(--tf);border:1px solid var(--line);border-
   </div>
 </main>
 
-<div>
+<div id="dock"><div id="below">
   <div class="strip" id="strip"></div>
   <div class="chips hide" id="chips"></div>
   <form class="chips cust hide" id="cust"><label for="cm">Eigene Zeit</label><input id="cm" type="number" min="0" max="600" inputmode="numeric" aria-label="Minuten"><span>min</span><input id="cs" type="number" min="0" max="59" inputmode="numeric" aria-label="Sekunden"><span>s</span><button type="submit">Setzen</button></form>
@@ -246,16 +312,7 @@ textarea{width:100%;font:16px/1.5 var(--tf);border:1px solid var(--line);border-
     <label>Empfindlichkeit <input type="range" id="nSens" min="0" max="100"></label>
     <label><input type="checkbox" id="nAlarm"> Warnton bei Rot</label>
   </div>
-  <div class="panel hide" id="pRandom">
-    <label>Klasse <select id="rClass"></select></label>
-    <button id="rEdit">Klassen bearbeiten</button>
-    <button class="pri" id="rPick">Name ziehen</button>
-    <label><input type="checkbox" id="rNoRep"> ohne Wiederholung</label>
-    <button id="rReset">Alle zurück in den Topf</button>
-    <span class="gap"></span>
-    <label>Gruppen zu <input type="number" id="rSize" min="2" max="10" inputmode="numeric"></label>
-    <button id="rGroups">Gruppen bilden</button>
-  </div>
+  <div class="panel rpanel hide" id="pRandom"></div>
 </div>
 
 <footer>
@@ -272,11 +329,12 @@ textarea{width:100%;font:16px/1.5 var(--tf);border:1px solid var(--line);border-
     <button id="full" title="Vollbild (F)" aria-label="Vollbild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   </div>
   <p class="note">Leertaste Start/Pause · ← → Phase · + − Minute · F Vollbild · S Einstellungen · H Hilfe</p>
-</footer>
+</footer></div>
 
 <dialog id="dlg" class="wide">
-  <h2>Abläufe und Vorlagen</h2>
+  <div class="dh"><h2>Abläufe und Vorlagen</h2><button class="x" data-close aria-label="Schließen" title="Schließen (Esc)">✕</button></div>
   <div class="plans"><select id="planSel" aria-label="Ablauf wählen"></select><button id="pNew">Neu</button><button id="pDup">Duplizieren</button><button id="pDel">Löschen</button></div>
+  <div class="plans meth"><select id="mSel" aria-label="Methode wählen"></select><button id="mAdd">Aus Methodensammlung hinzufügen</button></div>
   <label class="pname">Name des Ablaufs <input id="pName"></label>
   <div id="rows"></div>
   <div class="dlgb">
@@ -285,17 +343,18 @@ textarea{width:100%;font:16px/1.5 var(--tf);border:1px solid var(--line);border-
   </div>
 </dialog>
 
-<dialog id="cls">
-  <h2>Klassen bearbeiten</h2>
+<dialog id="cls" class="wide">
+  <div class="dh"><h2>Klassen bearbeiten</h2><button class="x" data-close aria-label="Schließen" title="Schließen (Esc)">✕</button></div>
   <div class="plans"><select id="cSel" aria-label="Klasse wählen"></select><button id="cNew">Neu</button><button id="cDel">Löschen</button></div>
   <label class="pname">Name der Klasse <input id="cName"></label>
-  <label class="pname">Namen, einer pro Zeile <textarea id="cList" rows="12"></textarea></label>
+  <div class="cgrid"><label class="pname">Namen, einer pro Zeile <textarea id="cList" rows="12"></textarea></label>
+  <label class="pname">Nicht in eine Gruppe, ein Paar pro Zeile (z. B. Ben + Finn) <textarea id="cAvoid" rows="12"></textarea></label></div>
   <p class="hint">Die Namen bleiben nur in diesem Browser gespeichert.</p>
   <div class="dlgb"><span></span><span><button id="cCancel">Abbrechen</button> <button id="cSave" class="ok">Speichern</button></span></div>
 </dialog>
 
 <dialog id="hlp" class="wide">
-  <h2>So funktioniert der Unterrichtstimer</h2>
+  <div class="dh"><h2>So funktioniert der Unterrichtstimer</h2><button class="x" data-close aria-label="Schließen" title="Schließen (Esc)">✕</button></div>
   <div class="helpgrid">
     <section><h3>Modi</h3>
       <p><b>Countdown</b>: Zeit wählen oder eigene Zeit eingeben, dann Start.</p>
@@ -309,7 +368,8 @@ textarea{width:100%;font:16px/1.5 var(--tf);border:1px solid var(--line);border-
     <section><h3>Tasten</h3>
       <p>Leertaste: Start, Pause, im Zufallsmodus Name ziehen<br>← →: vorherige oder nächste Phase<br>+ −: eine Minute mehr oder weniger<br>R: zurücksetzen · L: Runde<br>F: Vollbild · S: Einstellungen · H: Hilfe</p>
       <h3>Tipps</h3>
-      <p>Auf dem Beamer am besten Vollbild (F) nutzen. In der letzten Minute verändert sich die Anzeige je nach Stil, das lässt sich unter Einstellungen testen.</p>
+      <p>Auf dem Beamer am besten Vollbild (F) nutzen, die Menüs blenden sich aus, bis du die Maus bewegst. In der letzten Minute verändert sich die Anzeige je nach Stil, das lässt sich unter Einstellungen testen.</p>
+      <p>Auf dem Tablet: Tippen startet oder pausiert, nach links oder rechts wischen wechselt die Phase, nach oben oder unten wischen ändert die Zeit um eine Minute.</p>
       <p>Alle Daten bleiben in diesem Browser. Mit „Exportieren“ sicherst du sie oder gibst sie weiter.</p>
       <p>Für die Lautstärke-Ampel öffne die Datei in Chrome, Edge, Firefox oder Safari und erlaube das Mikrofon. Ohne Internet erscheinen die Schriften in einer Ersatzschrift, alles andere funktioniert.</p>
     </section>
@@ -318,7 +378,11 @@ textarea{width:100%;font:16px/1.5 var(--tf);border:1px solid var(--line);border-
 </dialog>
 
 <dialog id="set" class="wide">
-  <h2>Einstellungen</h2>
+  <div class="dh"><h2>Einstellungen</h2><button class="x" data-close aria-label="Schließen" title="Schließen (Esc)">✕</button></div>
+  <h3>Sprache · Language</h3>
+  <div class="seg vsel" id="langSel"><button data-l="de">Deutsch</button><button data-l="en">English</button></div>
+  <h3>Anzeige der Restzeit</h3>
+  <div class="seg vsel" id="visSel"><button data-v="field">Farbfläche</button><button data-v="ring">Kreis</button><button data-v="sand">Sanduhr</button></div>
   <h3>Stil</h3>
   <div class="styles" id="styleGrid"></div>
   <h3>Klingelton am Phasenende</h3>
@@ -350,11 +414,16 @@ const KINDS={
   plenum:{label:"Plenum",c:"--c4",svg:'<rect x="3" y="3" width="18" height="11" rx="1.5"/><circle cx="7" cy="18" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="17" cy="18" r="2.2"/>'},
   pause:{label:"Pause",c:"--c5",svg:'<path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h1.5a2.5 2.5 0 0 1 0 5H17"/>'}
 };
-const STYLES=[["tafel","Kreidetafel"],["nacht","Nachtbeamer"],["papier","Papier"],["cyber","Cyberpunk"],["neon","Neon"],["steam","Steampunk"],["fantasy","Fantasy"],["magie","Magie"],["anim","Animation"]];
+const STYLES=[["tafel","Kreidetafel"],["nacht","Nachtbeamer"],["papier","Papier"],["cyber","Cyberpunk"],["neon","Neon"],["steam","Steampunk"],["fantasy","Fantasy"],["magie","Magie"],["anim","Animation"],["winter","Winter"],["fruehling","Frühling"],["sommer","Sommer"],["herbst","Herbst"]];
 const icon=k=>`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${KINDS[k].svg}</svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem("ut-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("ut-"+k,JSON.stringify(v))}catch(e){}}};
+/* ---------- Sprache ---------- */
+let LANG=store.get("lang",(navigator.language||"de").toLowerCase().startsWith("de")?"de":"en");
+const EN={" (Kopie)":" (copy)"," (importiert)":" (imported)"," · Ende ca. {c} Uhr":" · ends approx. {c}"," · angehalten":" · stopped"," · bereit":" · ready"," · danach {n} ({m} min)":" · next: {n} ({m} min)"," · letzte Phase":" · last phase"," · pausiert":" · paused"," · unterbrochen":" · interrupted","+ Phase":"+ Phase","+ −: eine Minute mehr oder weniger":"+ −: one minute more or less","+1 Minute":"+1 minute","−1 Minute":"−1 minute",": Ampel über das Mikrofon. Es wird nichts aufgenommen oder gespeichert.":": traffic light using the microphone. Nothing is recorded or stored.",": Namen ziehen oder Gruppen bilden. Klassenlisten unter „Klassen bearbeiten“.":": pick names, spin the wheel, form groups, roll dice, flip a coin or draw a number. Class lists under “Edit classes”.",": Pause für einige Minuten oder bis zu einer Uhrzeit.":": a break for a few minutes or until a set time.",": Phasen nacheinander, z. B. Einzelarbeit → Partnerarbeit. Unter „Abläufe“ Vorlagen wählen, ändern oder neu anlegen. Ein Arbeitsauftrag pro Phase erscheint groß auf dem Bildschirm.":": phases one after another, e.g. individual work → pair work. Under “Lesson plans” choose, edit or create templates, or add a method from the library. A task per phase is shown large on screen.",": Restzeit, Abgabezeit und Hinweise bei 30, 15, 10 und 5 Minuten.":": time left, hand-in time and notices at 30, 15, 10 and 5 minutes.",": Zeit wählen oder eigene Zeit eingeben, dann Start.":": choose a time or enter your own, then start.",": zählt hoch, mit Rundenzeiten (Taste L).":": counts up, with lap times (key L).","Abbrechen":"Cancel","Ablauf":"Lesson plan","Ablauf wählen":"Choose lesson plan","Abläufe":"Lesson plans","Abläufe und Vorlagen":"Lesson plans and templates","Alle Daten bleiben in diesem Browser. Mit „Exportieren“ sicherst du sie oder gibst sie weiter.":"All data stays in this browser. Use “Export” to back it up or share it.","Alle waren dran. Neue Runde!":"Everyone has had a turn. New round!","Alle zurück in den Topf":"Put everyone back","Als Text kopieren":"Copy as text","Ampel ist aus":"Traffic light is off","Angenehm leise":"Nice and quiet","Anhören":"Listen","Animation":"Animation","Anzahl":"Number","Anzeige der Restzeit":"Time display","Arbeitsauftrag":"Task","Arbeitsauftrag (optional, wird groß angezeigt)":"Task (optional, shown large)","Arcade":"Arcade","Aus Methodensammlung hinzufügen":"Add from method library","Automatisch zur nächsten Phase wechseln":"Move to the next phase automatically","Beginn {a} · Abgabe {b} Uhr · jetzt {c}":"Start {a} · hand-in {b} · now {c}","Bildschirm wach halten, solange der Timer läuft":"Keep the screen awake while the timer runs","Countdown":"Countdown","Cyberpunk":"Cyberpunk","Datei „unterrichtstimer-daten.json“ wurde gespeichert.":"File “unterrichtstimer-daten.json” saved.","Dauer":"Duration","Dauer {m} min · Abgabe wäre um {b} Uhr":"Duration {m} min · hand-in would be at {b}","Die Namen bleiben nur in diesem Browser gespeichert.":"Names are stored in this browser only.","Die Zeit läuft wieder, sobald es grün ist":"The quiet timer restarts once it is green","Diese Datei konnte nicht gelesen werden. Bitte eine Exportdatei des Unterrichtstimers wählen.":"This file could not be read. Please choose an export file from this timer.","Drehen":"Spin","Dreiklang":"Triad","Duplizieren":"Duplicate","Eigene Zeit":"Custom time","Eine Minute mehr (+)":"One minute more (+)","Eine Minute weniger (−)":"One minute less (−)","Einstellungen":"Settings","Einstellungen (S)":"Settings (S)","Einzelarbeit":"Individual work","Empfindlichkeit":"Sensitivity","Ende um {c} Uhr":"Ends at {c}","Etwas leiser, bitte":"A bit quieter, please","Exportieren":"Export","F: Vollbild · S: Einstellungen · H: Hilfe":"F: full screen · S: settings · H: help","Fantasy":"Fantasy","Farbfläche":"Colour field","Fertig":"Done","Flüstern":"Whisper","Frühling":"Spring","Für die Lautstärke-Ampel öffne die Datei in Chrome, Edge, Firefox oder Safari und erlaube das Mikrofon. Ohne Internet erscheinen die Schriften in einer Ersatzschrift, alles andere funktioniert.":"For the noise light, open the timer in Chrome, Edge, Firefox or Safari and allow the microphone. Without internet, fonts fall back to system fonts; everything else works.","Glocke":"Bell","Glücksrad":"Wheel","Gruppe {n}":"Group {n}","Gruppen":"Groups","Gruppen bilden":"Make groups","Gruppen zu":"Groups of","Gruppen zu {n}":"groups of {n}","Gruppenarbeit":"Group work","Harfe":"Harp","Herbst":"Autumn","Hilfe":"Help","Hilfe (H)":"Help (H)","Hinweis":"Note","Importieren":"Import","Importiert: {a} Abläufe, {b} Klassen.":"Imported: {a} lesson plans, {b} classes.","Kein Zugriff auf das Mikrofon. In der Claude-Vorschau ist es gesperrt. Öffne den Timer direkt im Browser und erlaube das Mikrofon.":"No access to the microphone. It is blocked in the Claude preview. Open the timer directly in your browser and allow the microphone.","Keine Namen in dieser Klasse":"No names in this class","Klangschale":"Singing bowl","Klasse":"Class","Klasse wählen":"Choose class","Klassen bearbeiten":"Edit classes","Klingelton am Phasenende":"Sound at the end of a phase","Kopf":"Heads","Kopieren wurde vom Browser blockiert.":"Copying was blocked by the browser.","Kopiert. Füge den Text in eine Datei oder Mail ein.":"Copied. Paste the text into a file or email.","Kreidetafel":"Chalkboard","Kreis":"Circle","Lautstärke":"Noise","Leertaste Start/Pause · ← → Phase · + − Minute · F Vollbild · S Einstellungen · H Hilfe":"Space start/pause · ← → phase · + − minute · F full screen · S settings · H help","Leertaste: Start, Pause, im Zufallsmodus Name ziehen":"Space: start, pause, in random mode pick/roll","Leiser Hinweiston eine Minute vor Ende":"Soft reminder one minute before the end","Letzte Minute testen":"Preview last minute","Läuft":"Running","Löschen":"Delete","Magie":"Magic","Maus bewegen oder tippen zeigt die Menüs":"Move the mouse or tap to show the menus","Methode wählen":"Choose method","Mikrofon nicht verfügbar":"Microphone unavailable","Mikrofon starten":"Start microphone","Mikrofon stoppen":"Stop microphone","Minuten":"Minutes","Modi":"Modes","Modus":"Mode","Münze":"Coin","Münze werfen":"Flip coin","Nach oben":"Move up","Nach unten":"Move down","Nachtbeamer":"Night projector","Name":"Name","Name der Klasse":"Class name","Name der Phase":"Phase name","Name des Ablaufs":"Lesson plan name","Name ziehen":"Pick a name","Namen, einer pro Zeile":"Names, one per line","Neon":"Neon","Neu":"New","Neue Klasse":"New class","Neuer Ablauf":"New lesson plan","Nicht alle Wünsche „nicht zusammen“ ließen sich erfüllen.":"Not every “keep apart” rule could be met.","Nicht in eine Gruppe, ein Paar pro Zeile (z. B. Ben + Finn)":"Keep apart, one pair per line (e.g. Ben + Finn)","Noch {m} Minuten":"{m} minutes left","Nächste Phase (→)":"Next phase (→)","Ohne Namen":"Untitled","Papier":"Paper","Partnerarbeit":"Pair work","Pause":"Pause","Pause bis":"Break","Pause starten":"Start break","Pausiert":"Paused","Phase löschen":"Delete phase","Phase {a} von {b}":"Phase {a} of {b}","Phase {n}: {name}":"Phase {n}: {name}","Plenum":"Whole class","Prüfung":"Exam","Prüfung starten":"Start exam","R: zurücksetzen · L: Runde":"R: reset · L: lap","Ruhig seit {z}":"Quiet for {z}","Ruhige Anzeige":"Calm display","Runde":"Lap","Runde (L)":"Lap (L)","Runde {n}":"Lap {n}","Sanduhr":"Hourglass","Schließen":"Close","Schließen (Esc)":"Close (Esc)","Schnell:":"Quick:","Schulgong":"School chime","Sekunden":"Seconds","Setzen":"Set","So funktioniert der Unterrichtstimer":"How the Classroom Timer works","Sommer":"Summer","Sozialform":"Format","Speichere deine Abläufe, Klassen und Einstellungen als Datei, zum Sichern oder für Kolleginnen und Kollegen. Beim Importieren werden Abläufe und Klassen ergänzt, nichts wird gelöscht.":"Save your lesson plans, classes and settings as a file, as a backup or for colleagues. Importing adds lesson plans and classes; nothing is deleted.","Speichern":"Save","Speichern ist hier nicht möglich. Nutze „Als Text kopieren“.":"Saving is not possible here. Use “Copy as text”.","Speichern und starten":"Save and start","Spielt die letzte Minute im aktuellen Stil ab, damit du den Effekt siehst.":"Plays the last minute in the current style so you can see the effect.","Spieluhr":"Music box","Start":"Start","Starte das Mikrofon. Die Messung bleibt auf diesem Gerät, es wird nichts aufgenommen.":"Start the microphone. Measuring stays on this device; nothing is recorded.","Steampunk":"Steampunk","Stil":"Style","Stoppuhr":"Stopwatch","Summe {n}":"Total {n}","Tasten":"Keys","Teilen und sichern":"Share and back up","Tipps":"Tips","Ton am Ende einer Phase":"Sound at the end of a phase","Ton und Ablauf":"Sound and flow","Unterrichtstimer":"Classroom Timer","Verstanden":"Got it","Vollbild":"Full screen","Vollbild (F)":"Full screen (F)","Vollbild beenden (F oder Esc)":"Exit full screen (F or Esc)","Vorherige Phase (←)":"Previous phase (←)","Vorschau":"Preview","Warnton bei Rot":"Alarm on red","Wecker":"Alarm clock","Weiter":"Resume","Weiter geht es um {c} Uhr":"We continue at {c}","Wer ist dran?":"Who's next?","Wer selten dran war, wird eher gezogen":"People picked less often are more likely to be picked","Winter":"Winter","Würfel":"Dice","Würfeln":"Roll","Zahl":"Tails","Zahl ziehen":"Draw number","Zeit ist um":"Time's up","Zeit ist um · Weiter mit „{n}“":"Time's up · next: “{n}”","Ziel":"Target","Zu laut!":"Too loud!","Zufall":"Random","Zufallszahl von {a} bis {b}":"Random number from {a} to {b}","Zurück":"Back","Zurücksetzen":"Reset","Zurücksetzen (R)":"Reset (R)","bis":"to","faire Gewichtung":"fair weighting","gesamt {g}":"total {g}","oder bis":"or until","ohne Wiederholung":"no repeats","von":"from","z. B. Hilfsmittel: Taschenrechner, Formelsammlung":"e.g. allowed: calculator, formula sheet","{a} von {b} noch im Topf":"{a} of {b} still to go","{b} Namen":"{b} names","{n} Gruppen":"{n} groups","← →: vorherige oder nächste Phase":"← →: previous or next phase","Neu starten":"Restart","Anhalten":"Stop","Stoppuhr läuft":"Stopwatch running","angehalten":"stopped","Bereit":"Ready","Hilfsmittel: Taschenrechner, Formelsammlung":"Allowed: calculator, formula sheet","Zahl (Zufall)":"Number","Sprache":"Language","Wischen":"Swipe","Auf dem Tablet: Tippen startet oder pausiert, nach links oder rechts wischen wechselt die Phase, nach oben oder unten wischen ändert die Zeit um eine Minute.":"On a tablet: tap to start or pause, swipe left or right to change phase, swipe up or down for ±1 minute.","Auf dem Beamer am besten Vollbild (F) nutzen, die Menüs blenden sich aus, bis du die Maus bewegst. In der letzten Minute verändert sich die Anzeige je nach Stil, das lässt sich unter Einstellungen testen.":"On a projector, use full screen (F); the menus hide until you move the mouse. In the last minute the display changes depending on the style; you can test this in the settings.","Zufallszahl":"Number"};
+const t=x=>LANG==="en"&&EN[x]||x;
+const tf=(x,o)=>t(x).replace(/\{(\w+)\}/g,(_,k)=>o[k]);
 
 /* ---------- Klänge (Web Audio, ohne Dateien) ---------- */
 let actx=null,master=null;
@@ -404,10 +473,61 @@ const SCENES={
     <path d="M0 720C300 600 520 640 800 700S1300 610 1600 660V900H0Z" fill="#9fd08a"/><path d="M0 800C350 720 700 760 1000 800S1450 760 1600 780V900H0Z" fill="#6cb35e"/>
     <g transform="translate(1180 640)"><rect x="-8" y="0" width="16" height="70" fill="#7a5a3a"/><circle cx="0" cy="-20" r="46" fill="#4f9a4a"/><circle cx="-30" cy="4" r="32" fill="#4f9a4a"/><circle cx="30" cy="2" r="34" fill="#5aa653"/><circle cx="-10" cy="-38" r="18" fill="#6cbb63"/></g>`}
 };
+function falling(r,n,make,dmin,dmax){let s="";for(let i=0;i<n;i++){const d=dmin+r()*(dmax-dmin);s+=`<g class="fall" style="--d:${d.toFixed(1)}s;--dl:-${(r()*d).toFixed(1)}s;--sx:${(r()*240-120).toFixed(0)}px;--r:${(r()*720-360).toFixed(0)}deg">${make(r()*1600,r)}</g>`}return s}
+Object.assign(SCENES,{
+  winter(){const r=rnd(21);let s=`<defs><linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2540"/><stop offset="1" stop-color="#2d5a86"/></linearGradient><radialGradient id="frost"><stop offset=".5" stop-color="#e8f4ff" stop-opacity="0"/><stop offset="1" stop-color="#e8f4ff" stop-opacity=".55"/></radialGradient></defs><rect width="1600" height="900" fill="url(#wsky)"/><circle cx="1300" cy="160" r="60" fill="#f4f9ff" opacity=".85"/>`;
+    s+=`<path d="M0 700C300 620 600 660 900 700S1400 640 1600 670V900H0Z" fill="#cfe2f3"/><path d="M0 790C400 730 800 770 1100 800S1500 770 1600 780V900H0Z" fill="#eef6ff"/>`;
+    for(const [x,y,k] of [[180,720,1.2],[300,700,.9],[1380,690,1.3],[1500,715,1],[1100,740,.8]])s+=`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-6" y="0" width="12" height="30" fill="#4a3424"/><path d="M0-130L44-40H-44ZM0-95L52 0H-52Z" fill="#1f5240"/><path d="M0-130L20-90C10-84-10-84-20-90ZM-30-40C-15-34 15-34 30-40L38-28C10-20-10-20-38-28Z" fill="#fff"/></g>`;
+    return s+`<g fill="#fff">${falling(r,90,(x,r)=>`<circle cx="${x.toFixed(0)}" cy="0" r="${(2+r()*4).toFixed(1)}" opacity="${(.5+r()*.5).toFixed(2)}"/>`,9,18)}</g><rect class="w" width="1600" height="900" fill="url(#frost)"/>`},
+  fruehling(){const r=rnd(5);const fl=(x,y,c)=>`<g transform="translate(${x} ${y})"><line x1="0" y1="0" x2="0" y2="60" stroke="#3f8f3f" stroke-width="5"/>${[0,72,144,216,288].map(a=>`<circle cx="${(Math.cos(a*Math.PI/180)*13).toFixed(1)}" cy="${(Math.sin(a*Math.PI/180)*13).toFixed(1)}" r="11" fill="${c}"/>`).join("")}<circle r="8" fill="#ffd84d"/></g>`;
+    let s=`<defs><linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6fb"/><stop offset="1" stop-color="#eaf8ff"/></linearGradient><linearGradient id="rain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6b7a" stop-opacity=".75"/><stop offset=".7" stop-color="#5b6b7a" stop-opacity="0"/></linearGradient></defs><rect width="1600" height="900" fill="url(#fsky)"/><rect class="w" width="1600" height="900" fill="url(#rain)"/>`;
+    s+=`<path d="M0 720C300 650 700 690 1000 720S1450 670 1600 690V900H0Z" fill="#a6d98a"/><path d="M0 800C350 750 750 780 1050 810S1450 780 1600 790V900H0Z" fill="#7cc46a"/>`;
+    for(let i=0;i<22;i++)s+=fl((r()*1600).toFixed(0),(740+r()*120).toFixed(0),["#ff8fbf","#ffffff","#ffb3d1","#c9a7ff","#ffd84d"][i%5]);
+    s+=`<g transform="translate(1250 520)"><path d="M-14 200C-10 120-8 60 0 0C8 60 10 120 14 200Z" fill="#7a5236"/><g fill="#ffc6de">${[[0,-40,90],[-80,10,70],[80,0,75],[-40,-90,60],[50,-90,60],[0,40,60]].map(([x,y,k])=>`<circle cx="${x}" cy="${y}" r="${k}"/>`).join("")}</g><g fill="#ff9fc8">${[[-30,-20,30],[40,-40,26],[10,20,24],[-70,30,22]].map(([x,y,k])=>`<circle cx="${x}" cy="${y}" r="${k}"/>`).join("")}</g></g>`;
+    return s+falling(r,45,(x,r)=>`<ellipse cx="${x.toFixed(0)}" cy="0" rx="7" ry="4.5" fill="#ffb3d1" opacity=".9"/>`,10,20)},
+  sommer(){const r=rnd(9);
+    return `<defs><linearGradient id="ssky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fc7f0"/><stop offset="1" stop-color="#c8ecfb"/></linearGradient><linearGradient id="dusk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3d8a"/><stop offset=".55" stop-color="#ff7e5f"/><stop offset="1" stop-color="#ffc56b"/></linearGradient></defs><rect width="1600" height="900" fill="url(#ssky)"/><rect class="w" width="1600" height="900" fill="url(#dusk2)"/>
+    <circle cx="1280" cy="170" r="90" fill="#ffd93d"/><circle cx="1280" cy="170" r="130" fill="#ffd93d" opacity=".25"/>
+    <rect y="600" width="1600" height="160" fill="#1a8fc0"/><g class="wave" fill="#5cc0e6">${Array.from({length:12},(_,i)=>`<ellipse cx="${i*150}" cy="640" rx="70" ry="8"/><ellipse cx="${i*150+75}" cy="700" rx="60" ry="6"/>`).join("")}</g>
+    <path d="M0 760C400 730 900 740 1600 770V900H0Z" fill="#f3d9a0"/><path d="M0 820C500 800 1100 810 1600 830V900H0Z" fill="#e9c784"/>
+    <g transform="translate(260 760)"><path d="M0 0C10-90 20-180 50-260" stroke="#8a5a32" stroke-width="16" fill="none"/><g fill="#2f9e5b">${[-40,10,60,110,160].map(a=>`<path d="M50-260q${(Math.cos(a*Math.PI/180)*120).toFixed(0)} ${(Math.sin(a*Math.PI/180)*60-40).toFixed(0)} ${(Math.cos(a*Math.PI/180)*190).toFixed(0)} ${(Math.sin(a*Math.PI/180)*120).toFixed(0)}" stroke="#2f9e5b" stroke-width="22" fill="none" stroke-linecap="round"/>`).join("")}</g></g>
+    <g fill="#ff6b6b"><path d="M1150 800a60 60 0 0 1 120 0z"/></g><rect x="1206" y="740" width="6" height="70" fill="#6b4a2b"/>`},
+  herbst(){const r=rnd(13);const leaf=(x,r)=>{const c=["#f2a33a","#e0604f","#c9b458","#d9822b"][Math.floor(r()*4)],k=.8+r()*.9;return `<path d="M${x.toFixed(0)} 0c${12*k} ${-14*k} ${30*k} ${-8*k} ${26*k} ${8*k}c${-4*k} ${14*k} ${-20*k} ${18*k} ${-26*k} ${-8*k}z" fill="${c}"/>`};
+    let s=`<defs><radialGradient id="hglow"><stop offset=".4" stop-color="#ff7a2f" stop-opacity="0"/><stop offset="1" stop-color="#ff7a2f" stop-opacity=".5"/></radialGradient></defs><circle cx="300" cy="200" r="80" fill="#f5c26b" opacity=".8"/>`;
+    s+=`<path d="M0 760C400 700 800 740 1200 760S1500 740 1600 750V900H0Z" fill="#4a3424"/>`;
+    for(const [x,k,c] of [[1250,1.3,"#d9822b"],[1450,1,"#c9502f"],[150,1.1,"#e0a43a"]])s+=`<g transform="translate(${x} 760) scale(${k})"><path d="M-12 0C-8-80-6-130 0-180C6-130 8-80 12 0Z" fill="#2a1a10"/><g fill="${c}">${[[0,-230,90],[-70,-180,70],[70,-185,72],[-30,-270,60],[40,-265,55]].map(([a,b,q])=>`<circle cx="${a}" cy="${b}" r="${q}"/>`).join("")}</g></g>`;
+    s+=`<g>${Array.from({length:40},()=>`<ellipse cx="${(r()*1600).toFixed(0)}" cy="${(800+r()*90).toFixed(0)}" rx="12" ry="5" fill="${["#f2a33a","#e0604f","#c9b458"][Math.floor(r()*3)]}"/>`).join("")}</g>`;
+    return s+falling(r,40,leaf,8,16)+`<rect class="w" width="1600" height="900" fill="url(#hglow)"/>`}
+});
 function scene(){const f=SCENES[S.style];$("deco").innerHTML=f?`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${f()}</svg>`:""}
 
 /* ---------- Zustand ---------- */
 const P=(name,kind,min,task)=>({name,kind,min,task:task||""});
+/* ---------- Methodensammlung (de/en) ---------- */
+const M=(de,en,ph)=>({de,en,ph});
+const Q=(kind,min,de,en,tde,ten)=>({kind,min,de,en,tde:tde||"",ten:ten||""});
+const METHODS=[
+  M("Think – Pair – Share","Think – Pair – Share",[Q("einzel",3,"Think","Think","Denke allein nach und notiere Stichpunkte.","Think on your own and take notes."),Q("partner",4,"Pair","Pair","Tauscht euch zu zweit aus.","Discuss in pairs."),Q("plenum",5,"Share","Share","Teilt eure Ideen mit der Klasse.","Share your ideas with the class.")]),
+  M("Ich – Du – Wir","Me – You – Us",[Q("einzel",5,"Ich","Me","Bearbeite die Aufgabe allein.","Work on the task alone."),Q("partner",7,"Du","You","Vergleicht eure Ergebnisse zu zweit.","Compare your results in pairs."),Q("gruppe",8,"Wir","Us","Erstellt ein gemeinsames Ergebnis in der Gruppe.","Create a joint result in your group.")]),
+  M("Placemat","Placemat",[Q("einzel",5,"Einzeln schreiben","Write individually","Schreibe deine Gedanken in dein Feld.","Write your ideas in your section."),Q("gruppe",3,"Reihum lesen","Rotate and read","Dreht das Blatt und lest die Felder der anderen.","Turn the sheet and read the others' ideas."),Q("gruppe",7,"Einigen","Agree","Einigt euch auf die wichtigsten Punkte für die Mitte.","Agree on the key points for the centre."),Q("plenum",5,"Vorstellen","Present","Jede Gruppe stellt ihr Ergebnis vor.","Each group presents its result.")]),
+  M("Kugellager","Inside-Outside Circle",[Q("partner",3,"Runde 1","Round 1","Innenkreis erzählt, Außenkreis hört zu.","Inner circle talks, outer circle listens."),Q("pause",1,"Weiterrücken","Move on","Außenkreis rückt zwei Plätze weiter.","Outer circle moves two seats on."),Q("partner",3,"Runde 2","Round 2","Außenkreis erzählt, Innenkreis hört zu.","Outer circle talks, inner circle listens."),Q("pause",1,"Weiterrücken","Move on","Innenkreis rückt einen Platz weiter.","Inner circle moves one seat on."),Q("partner",3,"Runde 3","Round 3","Fasst zusammen, was ihr gehört habt.","Summarise what you have heard."),Q("plenum",4,"Auswertung","Debrief")]),
+  M("Lerntempoduett","Learning Tempo Duet",[Q("einzel",10,"Einzelarbeit","Individual work","Bearbeite deine Aufgabe. Wenn du fertig bist, steh auf.","Work on your task. Stand up when you are done."),Q("partner",8,"Austausch","Exchange","Sucht euch jemanden, der auch steht, und vergleicht.","Find someone else who is standing and compare."),Q("einzel",8,"Vertiefung","Extension","Bearbeite die Vertiefungsaufgabe.","Work on the extension task."),Q("plenum",5,"Sicherung","Wrap-up")]),
+  M("Gruppenpuzzle","Jigsaw",[Q("einzel",10,"Expertentext lesen","Read expert text","Lies deinen Text und markiere das Wichtigste.","Read your text and highlight the key points."),Q("gruppe",15,"Expertengruppe","Expert group","Klärt Fragen und bereitet eure Erklärung vor.","Clarify questions and prepare your explanation."),Q("gruppe",15,"Stammgruppe","Home group","Jede Person erklärt ihr Thema.","Everyone explains their topic."),Q("plenum",8,"Sicherung","Wrap-up")]),
+  M("Galeriegang","Gallery Walk",[Q("gruppe",15,"Plakat erstellen","Create poster","Gestaltet euer Plakat.","Design your poster."),Q("gruppe",12,"Rundgang","Gallery walk","Geht von Plakat zu Plakat und notiert Feedback.","Move from poster to poster and leave feedback."),Q("gruppe",5,"Feedback lesen","Read feedback","Lest die Rückmeldungen zu eurem Plakat.","Read the feedback on your poster."),Q("plenum",5,"Auswertung","Debrief")]),
+  M("Fishbowl","Fishbowl",[Q("plenum",2,"Einführung","Introduction"),Q("gruppe",12,"Diskussion im Innenkreis","Inner circle discussion","Der Außenkreis beobachtet und macht Notizen.","The outer circle observes and takes notes."),Q("plenum",6,"Rückmeldung","Feedback","Der Außenkreis berichtet seine Beobachtungen.","The outer circle reports its observations.")]),
+  M("Bienenkorb","Buzz Groups",[Q("partner",3,"Murmelphase","Buzz phase","Tauscht euch leise mit eurem Nachbarn aus.","Discuss quietly with your neighbour."),Q("plenum",5,"Sammeln","Collect","Ergebnisse an der Tafel sammeln.","Collect results on the board.")]),
+  M("Blitzlicht","Flash Round",[Q("einzel",1,"Nachdenken","Think","Überlege dir einen Satz.","Think of one sentence."),Q("plenum",5,"Blitzlicht","Flash round","Jede Person sagt einen Satz, ohne Kommentar.","Everyone says one sentence, no comments.")]),
+  M("Stilles Schreibgespräch","Silent Discussion",[Q("gruppe",12,"Schreibgespräch","Silent discussion","Schreibt auf das Plakat und antwortet schriftlich, ohne zu sprechen.","Write on the poster and reply in writing, without talking."),Q("gruppe",5,"Austausch","Discussion","Jetzt dürft ihr sprechen.","Now you may talk."),Q("plenum",5,"Vorstellen","Present")]),
+  M("Partnerinterview","Partner Interview",[Q("partner",4,"Interview A","Interview A","A fragt, B antwortet.","A asks, B answers."),Q("partner",4,"Interview B","Interview B","Rollen tauschen.","Swap roles."),Q("plenum",6,"Vorstellen","Present","Stellt euren Partner vor.","Introduce your partner.")]),
+  M("Pro-Contra-Debatte","Pro-Con Debate",[Q("gruppe",10,"Argumente sammeln","Collect arguments"),Q("plenum",2,"Eröffnung Pro","Opening: for"),Q("plenum",2,"Eröffnung Contra","Opening: against"),Q("plenum",10,"Freie Debatte","Open debate"),Q("plenum",2,"Schlussworte","Closing statements"),Q("plenum",4,"Abstimmung","Vote and debrief")]),
+  M("Kopfstandmethode","Reverse Brainstorming",[Q("gruppe",6,"Kopfstand","Reverse","Sammelt: Wie erreichen wir das Gegenteil?","Collect: how could we achieve the opposite?"),Q("gruppe",6,"Umdrehen","Flip","Formuliert die Ideen in Lösungen um.","Turn the ideas into solutions."),Q("plenum",5,"Vorstellen","Present")]),
+  M("Brainstorming","Brainstorming",[Q("einzel",3,"Ideen notieren","Note ideas"),Q("gruppe",8,"Brainstorming","Brainstorming","Alle Ideen zählen, keine Kritik.","Every idea counts, no criticism."),Q("gruppe",5,"Ordnen","Sort","Ordnet die Ideen nach Themen.","Group the ideas by topic."),Q("plenum",5,"Vorstellen","Present")]),
+  M("Stationenlernen (4 Stationen)","Learning Stations (4)",[Q("gruppe",10,"Station 1","Station 1"),Q("pause",1,"Wechseln","Rotate","Aufräumen und zur nächsten Station gehen.","Tidy up and move to the next station."),Q("gruppe",10,"Station 2","Station 2"),Q("pause",1,"Wechseln","Rotate"),Q("gruppe",10,"Station 3","Station 3"),Q("pause",1,"Wechseln","Rotate"),Q("gruppe",10,"Station 4","Station 4"),Q("plenum",5,"Reflexion","Reflection")]),
+  M("Präsentationsrunde (3 Gruppen)","Presentations (3 groups)",[Q("gruppe",5,"Vorbereitung","Preparation"),Q("plenum",4,"Gruppe 1","Group 1"),Q("pause",1,"Wechsel","Switch"),Q("plenum",4,"Gruppe 2","Group 2"),Q("pause",1,"Wechsel","Switch"),Q("plenum",4,"Gruppe 3","Group 3"),Q("plenum",5,"Feedback","Feedback")]),
+  M("Exit-Ticket","Exit Ticket",[Q("einzel",4,"Exit-Ticket","Exit ticket","Beantworte die Abschlussfrage auf dem Zettel.","Answer the exit question on the slip.")])
+];
+const methodPlan=m=>({name:LANG==="en"?m.en:m.de,seq:m.ph.map(q=>P(LANG==="en"?q.en:q.de,q.kind,q.min,LANG==="en"?q.ten:q.tde))});
+
 const DEFAULT_PLANS=[
   {name:"Beispielstunde",seq:[P("Einstieg: Bildimpuls","plenum",5,"Was fällt dir auf dem Bild auf? Sammelt Ideen."),P("Einzelarbeit","einzel",5,"Lies den Text S. 42 und markiere drei Schlüsselbegriffe."),P("Partnerarbeit","partner",10,"Vergleicht eure Begriffe und einigt euch auf eine Definition."),P("Gruppenpuzzle","gruppe",15,"Erklärt euch gegenseitig eure Expertenthemen."),P("Sicherung im Plenum","plenum",8,"Ergebnisse vorstellen, Tafelbild ergänzen.")]},
   {name:"Think – Pair – Share",seq:[P("Think","einzel",3,"Denke allein über die Frage nach und notiere Stichpunkte."),P("Pair","partner",4,"Tauscht euch zu zweit aus."),P("Share","plenum",5,"Teilt eure Ideen mit der Klasse.")]},
@@ -416,14 +536,14 @@ const DEFAULT_PLANS=[
   {name:"Doppelstunde mit Pause",seq:[P("Einstieg","plenum",10),P("Erarbeitung I","einzel",20),P("Austausch","partner",10),P("Pause","pause",5,"Kurz lüften und bewegen."),P("Erarbeitung II","gruppe",25),P("Präsentation","plenum",15),P("Abschluss","plenum",5)]}
 ];
 let plans=store.get("plans",null);
-if(!Array.isArray(plans)||!plans.length){plans=JSON.parse(JSON.stringify(DEFAULT_PLANS));const old=store.get("seq",null);if(Array.isArray(old)&&old.length)plans.unshift({name:"Mein Ablauf",seq:old.map(o=>P(o.name,o.kind,o.min))})}
+if(!Array.isArray(plans)||!plans.length){plans=LANG==="en"?[0,1,5,15].map(i=>methodPlan(METHODS[i])):JSON.parse(JSON.stringify(DEFAULT_PLANS));const old=store.get("seq",null);if(Array.isArray(old)&&old.length)plans.unshift({name:"Mein Ablauf",seq:old.map(o=>P(o.name,o.kind,o.min))})}
 const S={
   mode:"sequence",style:store.get("style","tafel"),tone:store.get("tone","dreiklang"),vol:store.get("vol",70),
-  snd:store.get("snd",true),pre:store.get("pre",true),auto:store.get("auto",true),wake:store.get("wake",true),
+  vis:store.get("vis","field"),snd:store.get("snd",true),pre:store.get("pre",true),auto:store.get("auto",true),wake:store.get("wake",true),
   plans,pi:Math.min(store.get("pi",0),plans.length-1),
-  pauseMs:10*60000,pauseUntil:"",examMin:store.get("examMin",90),examNote:store.get("examNote","Hilfsmittel: Taschenrechner, Formelsammlung"),calm:store.get("calm",true),examStart:0,prevLeft:0,
+  pauseMs:10*60000,pauseUntil:"",examMin:store.get("examMin",90),examNote:store.get("examNote",t("Hilfsmittel: Taschenrechner, Formelsammlung")),calm:store.get("calm",true),examStart:0,prevLeft:0,
   classes:store.get("classes",[{name:"Beispielklasse 7b",names:["Emma","Noah","Mia","Ben","Hannah","Paul","Lea","Finn","Sofia","Elias","Lina","Leon","Marie","Luis","Emilia","Jonas","Lena","Felix","Clara","Anton","Ida","Mats","Mila","Theo"]}]),
-  ci:store.get("ci",0),pool:null,noRepeat:store.get("noRepeat",true),groupSize:store.get("groupSize",3),pick:"",pickInfo:"",groups:null,
+  ci:store.get("ci",0),pool:null,rv:store.get("rv","name"),fair:store.get("fair",false),counts:store.get("counts",{}),wheelRot:0,groupNote:"",diceN:store.get("diceN",2),dice:[],coin:"",num:null,nMin:store.get("nMin",1),nMax:store.get("nMax",30),noRepeat:store.get("noRepeat",true),groupSize:store.get("groupSize",3),pick:"",pickInfo:"",groups:null,
   nLevel:store.get("nLevel",1),nSens:store.get("nSens",50),nAlarm:store.get("nAlarm",false),
   idx:0,cdMs:store.get("cdMs",5*60000),running:false,endAt:0,left:1e12,dur:10*60000,swStart:0,swAcc:0,laps:[],done:false,warned:false
 };
@@ -435,7 +555,7 @@ function curDur(){return S.mode==="sequence"?S.seq[S.idx].min*60000:S.mode==="pa
 const isTimer=()=>["countdown","sequence","pause","exam"].includes(S.mode);
 const isTool=()=>S.mode==="noise"||S.mode==="random";
 function fmt(ms,up){const t=up?Math.floor(ms/1000):Math.ceil(ms/1000);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;const p=n=>String(n).padStart(2,"0");return h?`${h}:${p(m)}:${p(s)}`:`${p(m)}:${p(s)}`}
-function clock(d){return d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})}
+function clock(d){return d.toLocaleTimeString(LANG==="en"?"en-GB":"de-DE",{hour:"2-digit",minute:"2-digit"})}
 function remaining(){return S.running?Math.max(0,S.endAt-Date.now()):S.left}
 function elapsedSW(){return S.swAcc+(S.running?Date.now()-S.swStart:0)}
 
@@ -475,7 +595,7 @@ function setCountdown(ms){S.cdMs=Math.max(1000,Math.min(ms,600*60000));store.set
 function tick(){
   if(S.running&&isTimer()){
     const r=remaining();
-    if(S.mode==="exam"){for(const m of [30,15,10,5])if(S.prevLeft>m*60000&&r<=m*60000&&S.dur>m*60000+30000){banner(`Noch ${m} Minuten`);if(S.snd&&audio())note(880,actx.currentTime+.03,1.2,"sine",.18)}S.prevLeft=r}
+    if(S.mode==="exam"){for(const m of [30,15,10,5])if(S.prevLeft>m*60000&&r<=m*60000&&S.dur>m*60000+30000){banner(tf("Noch {m} Minuten",{m}));if(S.snd&&audio())note(880,actx.currentTime+.03,1.2,"sine",.18)}S.prevLeft=r}
     if(!S.warned&&r<=60000&&r>0&&S.dur>90000){S.warned=true;preChime()}
     if(r<=0){
       chime();
@@ -486,6 +606,35 @@ function tick(){
   draw();
 }
 
+/* ---------- Anzeige: Kreis und Sanduhr ---------- */
+function renderVis(){
+  const st=$("stage");st.classList.remove("v-ring","v-sand");if(S.vis!=="field")st.classList.add("v-"+S.vis);
+  if(S.vis==="ring"){
+    $("vis").innerHTML=`<svg viewBox="-60 -60 120 120" preserveAspectRatio="xMidYMid meet"><circle r="52" style="fill:color-mix(in srgb,var(--bg) 55%,transparent)" stroke="var(--line)" stroke-width="5"/>${Array.from({length:60},(_,i)=>`<line x1="0" y1="${i%5?-47.5:-46}" x2="0" y2="-44.5" stroke="var(--ink)" stroke-width="${i%5?.35:.9}" opacity=".55" transform="rotate(${i*6})"/>`).join("")}<circle id="ringP" r="52" fill="none" stroke="var(--cur)" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90)" style="transition:stroke-dashoffset .25s linear,stroke .5s;filter:drop-shadow(0 0 3px var(--cur))"/></svg>`;
+  }else if(S.vis==="sand"){
+    const top="M16 12C16 46 40 66 47.5 80H52.5C60 66 84 46 84 12Z",bot="M16 148C16 114 40 94 47.5 80H52.5C60 94 84 114 84 148Z";
+    $("vis").innerHTML=`<svg viewBox="0 0 100 160"><defs><clipPath id="cpT"><path d="${top}"/></clipPath><clipPath id="cpB"><path d="${bot}"/></clipPath></defs>
+    <path d="M14 10C14 48 40 68 46 80C40 92 14 112 14 150H86C86 112 60 92 54 80C60 68 86 48 86 10Z" style="fill:color-mix(in srgb,var(--ink) 8%,transparent)"/>
+    <rect id="sTop" x="0" y="80" width="100" height="0" fill="var(--cur)" clip-path="url(#cpT)"/>
+    <path id="sBot" d="" fill="var(--cur)" clip-path="url(#cpB)"/>
+    <line id="sStr" class="stream" x1="50" y1="80" x2="50" y2="146" stroke="var(--cur)" stroke-width="1.6"/>
+    <path d="M14 10C14 48 40 68 46 80C40 92 14 112 14 150M86 10C86 48 60 68 54 80C60 92 86 112 86 150" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="6" y="3" width="88" height="8" rx="3" fill="var(--ink)"/><rect x="6" y="149" width="88" height="8" rx="3" fill="var(--ink)"/></svg>`;
+  }else $("vis").innerHTML="";
+}
+function paintVis(frac,sw){
+  frac=Math.max(0,Math.min(1,frac));
+  if(S.vis==="ring"){const c=$("ringP");if(c)c.setAttribute("stroke-dashoffset",(100-frac*100).toFixed(2))}
+  else if(S.vis==="sand"){
+    const t=$("sTop"),b=$("sBot"),l=$("sStr");if(!t)return;
+    const up=sw?1-frac:frac,h=Math.sqrt(up)*64;t.setAttribute("y",(80-h).toFixed(2));t.setAttribute("height",h.toFixed(2));
+    const y=148-Math.sqrt(1-up)*60;b.setAttribute("d",`M0 160V${(y+6).toFixed(1)}Q50 ${(y-8).toFixed(1)} 100 ${(y+6).toFixed(1)}V160Z`);
+    l.setAttribute("y2",(y).toFixed(1));l.style.display=up>0.003&&up<.997?"":"none";
+  }
+}
+let toastT=0;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),1400)}
+
 function draw(){
   if(isTool())return;
   const st=$("stage"),sw=S.mode==="stopwatch";
@@ -493,22 +642,23 @@ function draw(){
   $("digits").textContent=fmt(ms,sw);
   const frac=sw?(ms%60000)/60000:(S.dur?ms/S.dur:0);
   $("field").style.width=(frac*100).toFixed(2)+"%";
+  if(S.vis!=="field")paintVis(frac,sw);
   st.classList.toggle("warn",!sw&&S.running&&ms<=60000&&ms>0&&!(S.mode==="exam"&&S.calm));
   st.classList.toggle("done",S.done);
   let sub="";
-  if(sw)sub=S.running?"Stoppuhr läuft":(ms?"angehalten":"Bereit");
-  else if(S.done)sub=S.mode==="sequence"&&S.idx<S.seq.length-1?`Zeit ist um · Weiter mit „${S.seq[S.idx+1].name}“`:"Zeit ist um";
+  if(sw)sub=t(S.running?"Stoppuhr läuft":(ms?"angehalten":"Bereit"));
+  else if(S.done)sub=S.mode==="sequence"&&S.idx<S.seq.length-1?tf("Zeit ist um · Weiter mit „{n}“",{n:S.seq[S.idx+1].name}):t("Zeit ist um");
   else if(S.mode==="sequence"){
     let rest=ms;for(let i=S.idx+1;i<S.seq.length;i++)rest+=S.seq[i].min*60000;
     const nx=S.seq[S.idx+1];
-    sub=`Phase ${S.idx+1} von ${S.seq.length}`+(nx?` · danach ${nx.name} (${nx.min} min)`:" · letzte Phase")+` · Ende ca. ${clock(new Date(Date.now()+rest))} Uhr`;
-    if(!S.running)sub+=ms<S.dur?" · pausiert":" · bereit";
-  }else if(S.mode==="pause"){sub=S.pauseUntil?`Weiter geht es um ${S.pauseUntil} Uhr`:`Ende um ${clock(new Date(Date.now()+ms))} Uhr`;if(!S.running)sub+=" · angehalten"}
-  else if(S.mode==="exam"){sub=S.examStart?`Beginn ${clock(new Date(S.examStart))} · Abgabe ${clock(new Date(Date.now()+ms))} Uhr · jetzt ${clock(new Date())}`:`Dauer ${S.examMin} min · Abgabe wäre um ${clock(new Date(Date.now()+ms))} Uhr`;if(S.examStart&&!S.running)sub+=" · unterbrochen"}
-  else{sub=`Ende um ${clock(new Date(Date.now()+ms))} Uhr`+(S.running?"":ms<S.dur?" · pausiert":" · bereit")}
+    sub=tf("Phase {a} von {b}",{a:S.idx+1,b:S.seq.length})+(nx?tf(" · danach {n} ({m} min)",{n:nx.name,m:nx.min}):t(" · letzte Phase"))+tf(" · Ende ca. {c} Uhr",{c:clock(new Date(Date.now()+rest))});
+    if(!S.running)sub+=t(ms<S.dur?" · pausiert":" · bereit");
+  }else if(S.mode==="pause"){sub=S.pauseUntil?tf("Weiter geht es um {c} Uhr",{c:S.pauseUntil}):tf("Ende um {c} Uhr",{c:clock(new Date(Date.now()+ms))});if(!S.running)sub+=t(" · angehalten")}
+  else if(S.mode==="exam"){sub=S.examStart?tf("Beginn {a} · Abgabe {b} Uhr · jetzt {c}",{a:clock(new Date(S.examStart)),b:clock(new Date(Date.now()+ms)),c:clock(new Date())}):tf("Dauer {m} min · Abgabe wäre um {b} Uhr",{m:S.examMin,b:clock(new Date(Date.now()+ms))});if(S.examStart&&!S.running)sub+=t(" · unterbrochen")}
+  else{sub=tf("Ende um {c} Uhr",{c:clock(new Date(Date.now()+ms))})+(S.running?"":t(ms<S.dur?" · pausiert":" · bereit"))}
   $("sub").textContent=sub;
   if(S.mode==="sequence"){const cur=$("strip").querySelector(".now i");if(cur)cur.style.width=((1-frac)*100).toFixed(1)+"%"}
-  document.title=(S.running?fmt(ms,sw)+" · ":"")+"Unterrichtstimer";
+  document.title=(S.running?fmt(ms,sw)+" · ":"")+t("Unterrichtstimer");
 }
 
 function render(){
@@ -527,25 +677,25 @@ function render(){
   const st=$("stage");let task="";
   st.classList.toggle("nofield",tool);
   if(tool){st.classList.remove("warn","done");st.style.setProperty("--base",S.mode==="noise"?"var(--c4)":"var(--c3)");if(S.mode==="noise")renderNoise();else renderRandom()}
-  else if(S.mode==="pause"){st.style.setProperty("--base","var(--c5)");$("phase").innerHTML=icon("pause")+"<span>Pause</span>";
+  else if(S.mode==="pause"){st.style.setProperty("--base","var(--c5)");$("phase").innerHTML=icon("pause")+`<span>${t("Pause")}</span>`;
     if(document.activeElement!==$("pTime")&&!$("pTime").value){const d=new Date(Date.now()+10*60000);d.setMinutes(Math.ceil(d.getMinutes()/5)*5);$("pTime").value=d.toTimeString().slice(0,5)}}
-  else if(S.mode==="exam"){st.style.setProperty("--base","var(--c2)");$("phase").innerHTML=icon("einzel")+"<span>Prüfung</span>";task=S.examNote;
+  else if(S.mode==="exam"){st.style.setProperty("--base","var(--c2)");$("phase").innerHTML=icon("einzel")+`<span>${t("Prüfung")}</span>`;task=S.examNote;
     if(document.activeElement!==$("eMin"))$("eMin").value=S.examMin;if(document.activeElement!==$("eNote"))$("eNote").value=S.examNote;$("eCalm").checked=S.calm}
   else if(seq){
     const p=S.seq[S.idx];task=p.task||"";
     st.style.setProperty("--base",`var(${KINDS[p.kind].c})`);
     $("phase").innerHTML=icon(p.kind)+`<span>${esc(p.name)}</span>`;
-    $("strip").innerHTML=S.seq.map((q,i)=>`<button class="ph ${i<S.idx?"past":i===S.idx?"now":""}" data-i="${i}" style="--g:${q.min};--c:var(${KINDS[q.kind].c})">${i===S.idx?"<i></i>":""}<b>${esc(q.name)}</b><span>${q.min} min · ${KINDS[q.kind].label}</span></button>`).join("");
+    $("strip").innerHTML=S.seq.map((q,i)=>`<button class="ph ${i<S.idx?"past":i===S.idx?"now":""}" data-i="${i}" style="--g:${q.min};--c:var(${KINDS[q.kind].c})">${i===S.idx?"<i></i>":""}<b>${esc(q.name)}</b><span>${q.min} min · ${t(KINDS[q.kind].label)}</span></button>`).join("");
   }else if(sw){
-    st.style.setProperty("--base","var(--c2)");$("phase").innerHTML="<span>Stoppuhr</span>";
-    let prev=0;$("laps").innerHTML=S.laps.map((t,i)=>{const d=t-prev;prev=t;return`<span>Runde ${i+1} <b>${fmt(d,true)}</b> gesamt ${fmt(t,true)}</span>`}).reverse().join("");
+    st.style.setProperty("--base","var(--c2)");$("phase").innerHTML=`<span>${t("Stoppuhr")}</span>`;
+    let prev=0;$("laps").innerHTML=S.laps.map((t,i)=>{const d=t-prev;prev=t;return`<span>${tf("Runde {n}",{n:i+1})} <b>${fmt(d,true)}</b> ${tf("gesamt {g}",{g:fmt(t,true)})}</span>`}).reverse().join("");
   }else{
-    st.style.setProperty("--base","var(--c1)");$("phase").innerHTML="<span>Countdown</span>";
+    st.style.setProperty("--base","var(--c1)");$("phase").innerHTML=`<span>${t("Countdown")}</span>`;
     $("chips").innerHTML=[1,2,3,5,10,15,20,30,45].map(m=>`<button data-min="${m}" aria-pressed="${m*60000===S.cdMs}">${m} min</button>`).join("");
     if(document.activeElement!==$("cm")&&document.activeElement!==$("cs")){$("cm").value=Math.floor(S.cdMs/60000);$("cs").value=Math.floor(S.cdMs%60000/1000)}
   }
   $("task").textContent=task;$("task").classList.toggle("hide",!task);
-  $("go").querySelector("span").textContent=S.running?(S.mode==="pause"||S.mode==="exam"?"Anhalten":"Pause"):S.done?"Neu starten":(sw?S.swAcc>0:remaining()<S.dur)?"Weiter":"Start";
+  $("go").querySelector("span").textContent=t(S.running?(S.mode==="pause"||S.mode==="exam"?"Anhalten":"Pause"):S.done?"Neu starten":(sw?S.swAcc>0:remaining()<S.dur)?"Weiter":"Start");
   $("go").querySelector("svg").innerHTML=S.running?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4v16l13-8z"/>';
   wakeLock();
   draw();
@@ -553,11 +703,30 @@ function render(){
 
 /* ---------- Einstellungen ---------- */
 function paintSettings(){
-  $("styleGrid").innerHTML=STYLES.map(([id,n])=>`<button class="sty" data-style="${id}" data-s="${id}" aria-pressed="${id===S.style}"><span class="d">05:00</span><span class="n">${n}</span><span class="sw">${[1,2,3,4,5].map(i=>`<i style="background:var(--c${i})"></i>`).join("")}</span></button>`).join("");
-  $("toneList").innerHTML=Object.entries(TONES).map(([id,[n]])=>`<div class="tone"><label><input type="radio" name="tone" value="${id}" ${id===S.tone?"checked":""}> ${n}</label><button data-play="${id}" aria-label="${n} anhören">▶ Anhören</button></div>`).join("");
+  for(const b of $("langSel").children)b.setAttribute("aria-pressed",b.dataset.l===LANG);
+  for(const b of $("visSel").children)b.setAttribute("aria-pressed",b.dataset.v===S.vis);
+  $("styleGrid").innerHTML=STYLES.map(([id,n])=>`<button class="sty" data-style="${id}" data-s="${id}" aria-pressed="${id===S.style}"><span class="d">05:00</span><span class="n">${t(n)}</span><span class="sw">${[1,2,3,4,5].map(i=>`<i style="background:var(--c${i})"></i>`).join("")}</span></button>`).join("");
+  $("toneList").innerHTML=Object.entries(TONES).map(([id,[n]])=>`<div class="tone"><label><input type="radio" name="tone" value="${id}" ${id===S.tone?"checked":""}> ${t(n)}</label><button data-play="${id}" aria-label="${t(n)}">▶ ${t("Anhören")}</button></div>`).join("");
   $("snd").checked=S.snd;$("pre").checked=S.pre;$("auto").checked=S.auto;$("wake").checked=S.wake;$("vol").value=S.vol;
 }
 function openSettings(){paintSettings();$("set").showModal()}
+const ORIG=new WeakMap(),ORIGA=new WeakMap();
+function applyLang(){
+  document.documentElement.lang=LANG;
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){
+    if(n.parentElement.closest("script,style,#alt,#strip,#chips,#laps,#pRandom,#styleGrid,#toneList,#rows,#digits,#sub,#phase,#task,#banner,#toast,#planSel,#mSel,#cSel"))continue;
+    let o=ORIG.get(n);if(o===undefined){o=n.nodeValue;ORIG.set(n,o)}
+    const k=o.trim();n.nodeValue=LANG==="en"&&EN[k]?o.replace(k,EN[k]):o;
+  }
+  for(const el of document.querySelectorAll("[placeholder],[title],[aria-label]")){
+    if(el.closest("#alt,#strip,#rows,#pRandom,#toneList,#styleGrid"))continue;
+    let o=ORIGA.get(el);if(!o){o={};for(const a of ["placeholder","title","aria-label"])if(el.hasAttribute(a))o[a]=el.getAttribute(a);ORIGA.set(el,o)}
+    for(const a in o)el.setAttribute(a,t(o[a]));
+  }
+}
+$("langSel").onclick=e=>{const b=e.target.closest("[data-l]");if(!b||b.dataset.l===LANG)return;LANG=b.dataset.l;store.set("lang",LANG);applyLang();paintSettings();renderVis();if(S.mode==="noise")renderNoise();render()};
+$("visSel").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;S.vis=b.dataset.v;store.set("vis",S.vis);renderVis();draw();for(const x of $("visSel").children)x.setAttribute("aria-pressed",x.dataset.v===S.vis)};
 $("styleGrid").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;S.style=b.dataset.s;store.set("style",S.style);render();for(const x of $("styleGrid").children)x.setAttribute("aria-pressed",x.dataset.s===S.style)};
 $("toneList").onchange=e=>{if(e.target.name==="tone"){S.tone=e.target.value;store.set("tone",S.tone);play(S.tone)}};
 $("toneList").onclick=e=>{const b=e.target.closest("[data-play]");if(b)play(b.dataset.play)};
@@ -580,19 +749,21 @@ function openEditor(){
   const rows=()=>draft[cur].seq;
   const paintPlans=()=>{$("planSel").innerHTML=draft.map((p,i)=>`<option value="${i}" ${i===cur?"selected":""}>${esc(p.name)} (${p.seq.reduce((a,q)=>a+q.min,0)} min)</option>`).join("");$("pName").value=draft[cur].name;$("pDel").disabled=draft.length<2};
   const paint=()=>{const n=rows().length;$("rows").innerHTML=rows().map((p,i)=>`<div class="row" data-i="${i}">
-    <input aria-label="Name der Phase" value="${esc(p.name)}" data-f="name">
-    <select aria-label="Sozialform" data-f="kind">${Object.keys(KINDS).map(k=>`<option value="${k}" ${k===p.kind?"selected":""}>${KINDS[k].label}</option>`).join("")}</select>
-    <input aria-label="Minuten" type="number" min="1" max="180" value="${p.min}" data-f="min">
-    <button aria-label="Nach oben" data-mv="-1" ${i?"":"disabled"}>↑</button>
-    <button aria-label="Nach unten" data-mv="1" ${i<n-1?"":"disabled"}>↓</button>
-    <button aria-label="Phase löschen" data-del ${n>1?"":"disabled"}>✕</button>
-    <input class="t" aria-label="Arbeitsauftrag" placeholder="Arbeitsauftrag (optional, wird groß angezeigt)" value="${esc(p.task||"")}" data-f="task"></div>`).join("")};
+    <input aria-label="${t("Name der Phase")}" value="${esc(p.name)}" data-f="name">
+    <select aria-label="${t("Sozialform")}" data-f="kind">${Object.keys(KINDS).map(k=>`<option value="${k}" ${k===p.kind?"selected":""}>${t(KINDS[k].label)}</option>`).join("")}</select>
+    <input aria-label="${t("Minuten")}" type="number" min="1" max="180" value="${p.min}" data-f="min">
+    <button aria-label="${t("Nach oben")}" data-mv="-1" ${i?"":"disabled"}>↑</button>
+    <button aria-label="${t("Nach unten")}" data-mv="1" ${i<n-1?"":"disabled"}>↓</button>
+    <button aria-label="${t("Phase löschen")}" data-del ${n>1?"":"disabled"}>✕</button>
+    <input class="t" aria-label="${t("Arbeitsauftrag")}" placeholder="${t("Arbeitsauftrag (optional, wird groß angezeigt)")}" value="${esc(p.task||"")}" data-f="task"></div>`).join("")};
   const all=()=>{paintPlans();paint()};
   all();
   $("planSel").onchange=e=>{cur=+e.target.value;all()};
-  $("pName").oninput=e=>{draft[cur].name=e.target.value;const o=$("planSel").options[cur];if(o)o.textContent=e.target.value||"Ohne Namen"};
-  $("pNew").onclick=()=>{draft.push({name:"Neuer Ablauf",seq:[P("Einzelarbeit","einzel",5)]});cur=draft.length-1;all();$("pName").select()};
-  $("pDup").onclick=()=>{const c=JSON.parse(JSON.stringify(draft[cur]));c.name+=" (Kopie)";draft.splice(cur+1,0,c);cur++;all()};
+  $("pName").oninput=e=>{draft[cur].name=e.target.value;const o=$("planSel").options[cur];if(o)o.textContent=e.target.value||t("Ohne Namen")};
+  $("mSel").innerHTML=METHODS.map((m,i)=>`<option value="${i}">${esc(LANG==="en"?m.en:m.de)} · ${m.ph.reduce((a,q)=>a+q.min,0)} min</option>`).join("");
+  $("mAdd").onclick=()=>{draft.push(methodPlan(METHODS[+$("mSel").value]));cur=draft.length-1;all()};
+  $("pNew").onclick=()=>{draft.push({name:t("Neuer Ablauf"),seq:[P(t("Einzelarbeit"),"einzel",5)]});cur=draft.length-1;all();$("pName").select()};
+  $("pDup").onclick=()=>{const c=JSON.parse(JSON.stringify(draft[cur]));c.name+=t(" (Kopie)");draft.splice(cur+1,0,c);cur++;all()};
   $("pDel").onclick=()=>{if(draft.length<2)return;draft.splice(cur,1);cur=Math.max(0,cur-1);all()};
   $("rows").oninput=e=>{const r=e.target.closest(".row");if(!r)return;const p=rows()[r.dataset.i],f=e.target.dataset.f;if(!f)return;p[f]=f==="min"?Math.max(1,Math.min(180,+e.target.value||1)):e.target.value};
   $("rows").onchange=$("rows").oninput;
@@ -600,20 +771,58 @@ function openEditor(){
     if(b.hasAttribute("data-del")&&s.length>1)s.splice(i,1);
     else if(b.dataset.mv){const j=i+ +b.dataset.mv;if(j<0||j>=s.length)return;[s[i],s[j]]=[s[j],s[i]]}
     paint()};
-  $("add").onclick=()=>{rows().push(P("Einzelarbeit","einzel",5));paint()};
+  $("add").onclick=()=>{rows().push(P(t("Einzelarbeit"),"einzel",5));paint()};
   $("cancel").onclick=()=>$("dlg").close();
   $("save").onclick=()=>{
-    for(const p of draft){p.name=(p.name||"").trim()||"Ohne Namen";p.seq=p.seq.map(q=>P((q.name||"").trim()||KINDS[q.kind].label,q.kind,q.min,(q.task||"").trim()))}
+    for(const p of draft){p.name=(p.name||"").trim()||t("Ohne Namen");p.seq=p.seq.map(q=>P((q.name||"").trim()||t(KINDS[q.kind].label),q.kind,q.min,(q.task||"").trim()))}
     S.plans=draft;S.pi=cur;S.seq=draft[cur].seq;store.set("plans",S.plans);store.set("pi",S.pi);
     $("dlg").close();S.running=false;setPhase(0);
   };
   $("dlg").showModal();
 }
 
-function full(){
-  const d=document,el=d.documentElement;
-  try{if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const r=(el.requestFullscreen||el.webkitRequestFullscreen)?.call(el);r&&r.catch&&r.catch(()=>{})}}catch(e){}
+const FS_ON='<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',FS_OFF='<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>';
+const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+let idleT=0;
+function wake(){if(!document.body.classList.contains("imm"))return;document.body.classList.remove("idle");clearTimeout(idleT);idleT=setTimeout(()=>{if(!document.querySelector("dialog[open]"))document.body.classList.add("idle")},2500)}
+function setImm(on){
+  document.body.classList.toggle("imm",on);document.body.classList.remove("idle");
+  $("full").querySelector("svg").innerHTML=on?FS_OFF:FS_ON;$("full").title=on?t("Vollbild beenden (F oder Esc)"):t("Vollbild (F)");
+  if(on){toast(t("Maus bewegen oder tippen zeigt die Menüs"));wake()}else clearTimeout(idleT);
+  setTimeout(draw,50);
 }
+function full(){
+  const d=document,el=d.documentElement,on=!d.body.classList.contains("imm");
+  setImm(on);
+  try{
+    if(on&&!isFS()){const r=(el.requestFullscreen||el.webkitRequestFullscreen)?.call(el);r&&r.catch&&r.catch(()=>{})}
+    else if(!on&&isFS())(d.exitFullscreen||d.webkitExitFullscreen).call(d);
+  }catch(e){}
+}
+/* ---------- Wischgesten (Touch) ---------- */
+{
+  let g=null;
+  $("stage").addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"||e.target.closest("button,input,select,a"))return;g={x:e.clientX,y:e.clientY,t:Date.now()}});
+  $("stage").addEventListener("pointercancel",()=>{g=null});
+  $("stage").addEventListener("pointerup",e=>{
+    if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y,dt=Date.now()-g.t;g=null;
+    const ax=Math.abs(dx),ay=Math.abs(dy);
+    if(ax<12&&ay<12&&dt<350){
+      if(document.body.classList.contains("imm")&&document.body.classList.contains("idle"))return;
+      if(isTimer()||S.mode==="stopwatch"){toggle();toast(S.running?t("Läuft"):t("Pausiert"))}
+      else if(S.mode==="random")randomAction();
+      return;
+    }
+    if(Math.max(ax,ay)<60)return;
+    if(ax>ay){
+      if(S.mode==="sequence"){const n=S.idx+(dx<0?1:-1);if(n<0||n>=S.seq.length)return;setPhase(n,true);toast(tf("Phase {n}: {name}",{n:n+1,name:S.seq[n].name}))}
+      else if(S.mode==="random"&&!picking){const i=RV.findIndex(r=>r[0]===S.rv),n=(i+(dx<0?1:-1)+RV.length)%RV.length;S.rv=RV[n][0];store.set("rv",S.rv);renderRandom();toast(t(RV[n][1]))}
+    }else if(isTimer()){addMin(dy<0?1:-1);toast(dy<0?t("+1 Minute"):t("−1 Minute"))}
+  });
+}
+let wasFS=false;
+for(const ev of ["fullscreenchange","webkitfullscreenchange"])document.addEventListener(ev,()=>{if(isFS())wasFS=true;else if(wasFS){wasFS=false;if(document.body.classList.contains("imm"))setImm(false)}});
+for(const ev of ["mousemove","pointerdown","keydown","touchstart","wheel"])document.addEventListener(ev,wake,{passive:true});
 
 $("modes").onclick=e=>{const b=e.target.closest("[data-m]");if(!b||b.dataset.m===S.mode)return;if(S.mode==="noise")micStop();S.mode=b.dataset.m;S.examStart=0;$("banner").classList.add("hide");S.running=false;S.done=false;S.swAcc=0;S.laps=[];S.warned=false;S.dur=curDur();S.left=S.dur;render()};
 $("strip").onclick=e=>{const b=e.target.closest("[data-i]");if(b)setPhase(+b.dataset.i,true)};
@@ -623,8 +832,9 @@ $("go").onclick=toggle;$("back").onclick=()=>setPhase(S.idx-1,true);$("next").on
 $("plus").onclick=()=>addMin(1);$("minus").onclick=()=>addMin(-1);$("reset").onclick=reset;$("lap").onclick=lap;$("edit").onclick=openEditor;$("full").onclick=full;$("gear").onclick=openSettings;
 document.addEventListener("keydown",e=>{
   if($("dlg").open||$("set").open||$("cls").open||$("hlp").open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key==="Escape"&&document.body.classList.contains("imm")&&!isFS()){setImm(false);return}
   const k=e.key;
-  if(k===" "){e.preventDefault();if(S.mode==="random")pickName();else if(S.mode==="noise")N.stream?micStop():micStart();else toggle()}
+  if(k===" "){e.preventDefault();if(S.mode==="random")randomAction();else if(S.mode==="noise")N.stream?micStop():micStart();else toggle()}
   else if(k==="ArrowRight"&&S.mode==="sequence")setPhase(S.idx+1,true);
   else if(k==="ArrowLeft"&&S.mode==="sequence")setPhase(S.idx-1,true);
   else if(k==="+")addMin(1);else if(k==="-")addMin(-1);
@@ -650,16 +860,16 @@ const ZONES=[[30,48],[45,64],[58,78]];
 function renderNoise(){
   const [y,r]=ZONES[S.nLevel];
   $("alt").innerHTML=`<div class="lamp" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></div><div class="big" id="nText"></div><div class="meter"><b id="nBar"></b><u style="left:${y}%"></u><u style="left:${r}%"></u></div><div class="sub" id="nSub"></div>`;
-  $("nMic").textContent=N.stream?"Mikrofon stoppen":"Mikrofon starten";$("nLevel").value=S.nLevel;$("nSens").value=S.nSens;$("nAlarm").checked=S.nAlarm;
+  $("nMic").textContent=t(N.stream?"Mikrofon stoppen":"Mikrofon starten");$("nLevel").value=S.nLevel;$("nSens").value=S.nSens;$("nAlarm").checked=S.nAlarm;
   paintNoise();
 }
 function paintNoise(){
   if(!$("nText"))return;
   const z=N.stream?N.zone:"";
   for(const c of ["g","y","r"])$("alt").querySelector(".lamp ."+c).classList.toggle("on",z===c);
-  $("nText").textContent=!N.stream?(N.err?"Mikrofon nicht verfügbar":"Ampel ist aus"):z==="g"?"Angenehm leise":z==="y"?"Etwas leiser, bitte":"Zu laut!";
+  $("nText").textContent=t(!N.stream?(N.err?"Mikrofon nicht verfügbar":"Ampel ist aus"):z==="g"?"Angenehm leise":z==="y"?"Etwas leiser, bitte":"Zu laut!");
   $("nBar").style.width=(N.stream?N.level:0).toFixed(1)+"%";
-  $("nSub").textContent=N.err||(N.stream?(z==="g"?`Ruhig seit ${fmt(Date.now()-N.since,true)}`:"Die Zeit läuft wieder, sobald es grün ist"):"Starte das Mikrofon. Die Messung bleibt auf diesem Gerät, es wird nichts aufgenommen.");
+  $("nSub").textContent=N.err?t(N.err):(N.stream?(z==="g"?tf("Ruhig seit {z}",{z:fmt(Date.now()-N.since,true)}):t("Die Zeit läuft wieder, sobald es grün ist")):t("Starte das Mikrofon. Die Messung bleibt auf diesem Gerät, es wird nichts aufgenommen."));
 }
 async function micStart(){
   N.err="";
@@ -691,87 +901,183 @@ $("nLevel").onchange=e=>{S.nLevel=+e.target.value;store.set("nLevel",S.nLevel);r
 $("nSens").oninput=e=>{S.nSens=+e.target.value;store.set("nSens",S.nSens)};
 $("nAlarm").onchange=e=>{S.nAlarm=e.target.checked;store.set("nAlarm",S.nAlarm)};
 
-/* ---------- Zufall und Gruppen ---------- */
+/* ---------- Zufall: Name, Glücksrad, Gruppen, Würfel, Münze, Zahl ---------- */
+const RV=[["name","Name"],["wheel","Glücksrad"],["groups","Gruppen"],["dice","Würfel"],["coin","Münze"],["number","Zufallszahl"]];
 const cls=()=>S.classes[Math.min(S.ci,S.classes.length-1)];
 function refill(){S.pool=cls().names.map((_,i)=>i)}
+function counts(){const k=cls().name;S.counts[k]=S.counts[k]||{};return S.counts[k]}
+function rpanel(){
+  const v=S.rv,clsSel=`<label>${t("Klasse")} <select data-c="class">${S.classes.map((c,i)=>`<option value="${i}" ${i===S.ci?"selected":""}>${esc(c.name)} (${c.names.length})</option>`).join("")}</select></label><button data-a="editcls">${t("Klassen bearbeiten")}</button>`;
+  let h=`<div class="seg rvsel">${RV.map(([id,n])=>`<button data-rv="${id}" aria-pressed="${id===v}">${t(n)}</button>`).join("")}</div><div class="prow">`;
+  if(v==="name"||v==="wheel")h+=clsSel+`<button class="pri" data-a="pick">${t(v==="wheel"?"Drehen":"Name ziehen")}</button><label><input type="checkbox" data-c="norep" ${S.noRepeat?"checked":""}> ${t("ohne Wiederholung")}</label><label title="${t("Wer selten dran war, wird eher gezogen")}"><input type="checkbox" data-c="fair" ${S.fair?"checked":""}> ${t("faire Gewichtung")}</label><button data-a="reset">${t("Alle zurück in den Topf")}</button>`;
+  else if(v==="groups")h+=clsSel+`<label>${t("Gruppen zu")} <input type="number" data-c="size" min="2" max="10" value="${S.groupSize}" inputmode="numeric"></label><button class="pri" data-a="groups">${t("Gruppen bilden")}</button>`;
+  else if(v==="dice")h+=`<label>${t("Anzahl")} <select data-c="dice">${[1,2,3,4,5,6].map(n=>`<option ${n===S.diceN?"selected":""}>${n}</option>`).join("")}</select></label><button class="pri" data-a="roll">${t("Würfeln")}</button>`;
+  else if(v==="coin")h+=`<button class="pri" data-a="flip">${t("Münze werfen")}</button>`;
+  else h+=`<label>${t("von")} <input type="number" data-c="nmin" value="${S.nMin}" inputmode="numeric"></label><label>${t("bis")} <input type="number" data-c="nmax" value="${S.nMax}" inputmode="numeric"></label><button class="pri" data-a="num">${t("Zahl ziehen")}</button>`;
+  $("pRandom").innerHTML=h+"</div>";
+}
 function renderRandom(){
-  $("rClass").innerHTML=S.classes.map((c,i)=>`<option value="${i}" ${i===S.ci?"selected":""}>${esc(c.name)} (${c.names.length})</option>`).join("");
-  $("rNoRep").checked=S.noRepeat;if(document.activeElement!==$("rSize"))$("rSize").value=S.groupSize;
   if(!S.pool)refill();
-  if(S.groups){
-    $("alt").innerHTML=`<div class="big">${S.groups.length} Gruppen</div><div class="groups">${S.groups.map((g,i)=>`<div style="--c:var(--c${i%5+1})"><b>Gruppe ${i+1}</b>${g.map(n=>`<span>${esc(n)}</span>`).join("")}</div>`).join("")}</div>`;
+  rpanel();
+  const v=S.rv,list=cls().names;
+  const left=S.noRepeat?tf("{a} von {b} noch im Topf",{a:S.pool.length,b:list.length}):tf("{b} Namen",{b:list.length});
+  if(v==="name")$("alt").innerHTML=`<div class="phase">${icon("einzel")}<span>${esc(cls().name)}</span></div><div class="who" id="who">${esc(S.pick||t("Wer ist dran?"))}</div><div class="sub" id="rInfo">${esc(S.pickInfo||left)}</div>`;
+  else if(v==="wheel"){
+    const cand=wheelCand(),n=cand.length;
+    if(!n){$("alt").innerHTML=`<div class="big">${t("Keine Namen in dieser Klasse")}</div>`;return}
+    const seg=360/n,R=100;let g="";
+    cand.forEach((ix,i)=>{const a0=(i*seg-90)*Math.PI/180,a1=((i+1)*seg-90)*Math.PI/180,large=seg>180?1:0;
+      const p=n===1?`<circle r="${R}"/>`:`<path d="M0 0L${(R*Math.cos(a0)).toFixed(2)} ${(R*Math.sin(a0)).toFixed(2)}A${R} ${R} 0 ${large} 1 ${(R*Math.cos(a1)).toFixed(2)} ${(R*Math.sin(a1)).toFixed(2)}Z"/>`;
+      const fs=Math.max(4.2,Math.min(11,260/n/ Math.max(4,list[ix].length)*2.2));
+      g+=`<g style="fill:var(--c${i%5+1})">${p}</g><text transform="rotate(${(i+.5)*seg-90+((i+.5)*seg>180?180:0)})" x="${(i+.5)*seg>180?-(R-8):R-8}" y="0" text-anchor="${(i+.5)*seg>180?"start":"end"}" dominant-baseline="middle" font-size="${fs.toFixed(1)}">${esc(list[ix].slice(0,16))}</text>`});
+    $("alt").innerHTML=`<div class="wheel"><svg viewBox="-112 -118 224 230"><g id="wrot" style="transform:rotate(${S.wheelRot}deg)">${g}<circle r="${R}" fill="none" stroke="var(--ink)" stroke-width="2"/></g><circle r="11" style="fill:var(--ink)"/><path d="M-9 -116L9 -116L0 -96Z" style="fill:var(--ink)"/></svg></div><div class="who small" id="who">${esc(S.pick||"")}</div><div class="sub" id="rInfo">${esc(S.pickInfo||left)}</div>`;
+  }else if(v==="groups"){
+    $("alt").innerHTML=S.groups?`<div class="big">${tf("{n} Gruppen",{n:S.groups.length})}</div>${S.groupNote?`<div class="sub">${esc(S.groupNote)}</div>`:""}<div class="groups">${S.groups.map((g,i)=>`<div style="--c:var(--c${i%5+1})"><b>${tf("Gruppe {n}",{n:i+1})}</b>${g.map(n=>`<span>${esc(n)}</span>`).join("")}</div>`).join("")}</div>`:`<div class="big">${t("Gruppen bilden")}</div><div class="sub">${tf("{b} Namen",{b:list.length})} · ${tf("Gruppen zu {n}",{n:S.groupSize})}</div>`;
+  }else if(v==="dice"){
+    const d=S.dice.length?S.dice:Array(S.diceN).fill(6);
+    $("alt").innerHTML=`<div class="dice" id="dice">${d.map(dieSvg).join("")}</div><div class="big" id="dsum">${S.dice.length>1?tf("Summe {n}",{n:S.dice.reduce((a,b)=>a+b,0)}):S.dice.length?"":t("Würfeln")}</div>`;
+  }else if(v==="coin"){
+    $("alt").innerHTML=`<div class="coin" id="coin"><div class="cf">${t("Kopf")}</div><div class="cb">${t("Zahl")}</div></div><div class="big" id="cres">${S.coin?t(S.coin):t("Münze werfen")}</div>`;
+    if(S.coin==="Zahl")$("coin").style.transform="rotateY(180deg)";
   }else{
-    const left=S.noRepeat?`${S.pool.length} von ${cls().names.length} noch im Topf`:`${cls().names.length} Namen`;
-    $("alt").innerHTML=`<div class="phase">${icon("einzel")}<span>${esc(cls().name)}</span></div><div class="who" id="who">${esc(S.pick||"Wer ist dran?")}</div><div class="sub" id="rInfo">${esc(S.pickInfo||left)}</div>`;
+    $("alt").innerHTML=`<div class="who" id="num">${S.num??"?"}</div><div class="sub">${tf("Zufallszahl von {a} bis {b}",{a:S.nMin,b:S.nMax})}</div>`;
   }
 }
+function dieSvg(v){const P={1:[[50,50]],2:[[28,28],[72,72]],3:[[26,26],[50,50],[74,74]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[26,26],[74,26],[50,50],[26,74],[74,74]],6:[[28,24],[72,24],[28,50],[72,50],[28,76],[72,76]]}[v];
+  return `<svg viewBox="0 0 100 100" class="die"><rect x="4" y="4" width="92" height="92" rx="18" style="fill:var(--ink)"/>${P.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" style="fill:var(--bg)"/>`).join("")}</svg>`}
+function wheelCand(){const list=cls().names;return S.noRepeat?(S.pool.length?S.pool:list.map((_,i)=>i)):list.map((_,i)=>i)}
+function choose(cand){
+  if(!S.fair)return cand[Math.floor(Math.random()*cand.length)];
+  const c=counts(),list=cls().names,w=cand.map(i=>1/(1+(c[list[i]]||0))**2);let r=Math.random()*w.reduce((a,b)=>a+b,0);
+  for(let i=0;i<cand.length;i++){r-=w[i];if(r<=0)return cand[i]}return cand[cand.length-1];
+}
 let picking=false;
+function finishPick(idx){
+  const list=cls().names;picking=false;S.pick=list[idx];const c=counts();c[S.pick]=(c[S.pick]||0)+1;store.set("counts",S.counts);
+  if(S.noRepeat){const k=S.pool.indexOf(idx);if(k>=0)S.pool.splice(k,1)}
+  if(!S.pickInfo)S.pickInfo=S.noRepeat?tf("{a} von {b} noch im Topf",{a:S.pool.length,b:list.length}):"";
+  renderRandom();if(S.snd&&actx)[784,1046.5].forEach((f,j)=>note(f,actx.currentTime+.03+j*.12,.6,"triangle",.18));
+}
 function pickName(){
   const list=cls().names;if(!list.length||picking)return;audio();
-  S.groups=null;
-  if(S.noRepeat&&!S.pool.length){refill();S.pickInfo="Alle waren dran. Neue Runde!"}else S.pickInfo="";
-  const pool=S.noRepeat?S.pool:list.map((_,i)=>i);
-  const k=Math.floor(Math.random()*pool.length),idx=pool[k];
-  if(S.noRepeat)S.pool.splice(k,1);
-  renderRandom();picking=true;
+  if(S.noRepeat&&!S.pool.length){refill();S.pickInfo=t("Alle waren dran. Neue Runde!")}else S.pickInfo="";
+  const cand=S.noRepeat?[...S.pool]:list.map((_,i)=>i),idx=choose(cand);
+  if(S.rv==="wheel"){
+    S.pick="";renderRandom();picking=true;
+    const wc=wheelCand(),n=wc.length,i=wc.indexOf(idx),seg=360/n;
+    const target=-(i+.5)*seg+(Math.random()-.5)*seg*.6;let base=S.wheelRot-((S.wheelRot%360)+360)%360;
+    S.wheelRot=base+360*6+((target%360)+360)%360;
+    const g=$("wrot");g.style.transition="transform 4.6s cubic-bezier(.12,.7,.1,1)";requestAnimationFrame(()=>{g.style.transform=`rotate(${S.wheelRot}deg)`});
+    let k=0;const ticks=()=>{if(k++<26&&actx){note(1700,actx.currentTime+.01,.03,"square",.03);setTimeout(ticks,40+k*k*.35)}};ticks();
+    setTimeout(()=>finishPick(idx),4700);return;
+  }
+  S.rv="name";renderRandom();picking=true;
   const steps=[45,45,50,55,65,75,90,110,135,165,200,250];let i=0;
   const spin=()=>{
     if(i<steps.length){$("who").textContent=list[Math.floor(Math.random()*list.length)];$("who").classList.add("spin2");if(actx)note(1500,actx.currentTime+.01,.04,"square",.03);setTimeout(spin,steps[i++]);return}
-    picking=false;S.pick=list[idx];if(!S.pickInfo)S.pickInfo=S.noRepeat?`${S.pool.length} von ${list.length} noch im Topf`:"";
-    renderRandom();if(S.snd&&actx)[784,1046.5].forEach((f,j)=>note(f,actx.currentTime+.03+j*.12,.6,"triangle",.18));
+    finishPick(idx);
   };
   spin();
 }
 function makeGroups(){
-  const list=[...cls().names];if(list.length<2)return;
-  for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
-  const n=Math.max(1,Math.round(list.length/S.groupSize));S.groups=Array.from({length:n},()=>[]);
-  list.forEach((x,i)=>S.groups[i%n].push(x));S.pick="";renderRandom();
+  const c=cls(),names=[...c.names];if(names.length<2)return;
+  const avoid=(c.avoid||[]).filter(p=>p.length===2);
+  const n=Math.max(1,Math.round(names.length/S.groupSize));let best=null,bestBad=1e9;
+  for(let tr=0;tr<400&&bestBad>0;tr++){
+    const l=[...names];for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}
+    const gs=Array.from({length:n},()=>[]);l.forEach((x,i)=>gs[i%n].push(x));
+    const bad=avoid.reduce((a,[x,y])=>a+gs.some(g=>g.includes(x)&&g.includes(y)),0);
+    if(bad<bestBad){bestBad=bad;best=gs}
+  }
+  S.groups=best;S.groupNote=bestBad?t("Nicht alle Wünsche „nicht zusammen“ ließen sich erfüllen."):"";renderRandom();
+  if(S.snd&&audio())note(880,actx.currentTime+.03,.5,"triangle",.15);
 }
-$("rPick").onclick=pickName;
-$("rGroups").onclick=makeGroups;
-$("rReset").onclick=()=>{refill();S.pick="";S.pickInfo="";S.groups=null;renderRandom()};
-$("rNoRep").onchange=e=>{S.noRepeat=e.target.checked;store.set("noRepeat",S.noRepeat);S.pickInfo="";renderRandom()};
-$("rSize").onchange=e=>{S.groupSize=Math.max(2,Math.min(10,+e.target.value||3));store.set("groupSize",S.groupSize)};
-$("rClass").onchange=e=>{S.ci=+e.target.value;store.set("ci",S.ci);S.pool=null;S.pick="";S.pickInfo="";S.groups=null;renderRandom()};
-$("rEdit").onclick=()=>{
+function rollDice(){
+  if(picking)return;audio();picking=true;let k=0;
+  const step=()=>{const d=Array.from({length:S.diceN},()=>1+Math.floor(Math.random()*6));
+    if(k<10){$("dice").innerHTML=d.map(dieSvg).join("");$("dice").classList.toggle("shake2");if(actx)note(300+Math.random()*200,actx.currentTime+.01,.05,"triangle",.08);k++;setTimeout(step,60+k*12);return}
+    S.dice=d;picking=false;renderRandom()};
+  S.dice=[];renderRandom();step();
+}
+function flipCoin(){
+  if(picking)return;audio();picking=true;const res=Math.random()<.5?"Kopf":"Zahl";S.coin="";renderRandom();
+  const c=$("coin");S.coinRot=(S.coinRot||0)+1800+(res==="Zahl"?180:0)-((S.coinRot||0)%360);
+  c.style.transition="none";c.style.transform=`rotateY(${(S.coinRot-1800-(res==="Zahl"?180:0))}deg)`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transition="transform 1.6s cubic-bezier(.2,.7,.2,1)";c.style.transform=`rotateY(${S.coinRot}deg)`}));
+  setTimeout(()=>{picking=false;S.coin=res;$("cres").textContent=t(res);if(S.snd&&actx)note(1318,actx.currentTime+.02,.5,"sine",.15)},1650);
+}
+function drawNumber(){
+  if(picking)return;audio();let a=Math.round(Math.min(S.nMin,S.nMax)),b=Math.round(Math.max(S.nMin,S.nMax));picking=true;let k=0;
+  S.num=null;renderRandom();
+  const step=()=>{const v=a+Math.floor(Math.random()*(b-a+1));if(k++<14){$("num").textContent=v;if(actx)note(1500,actx.currentTime+.01,.03,"square",.03);setTimeout(step,50+k*10);return}
+    S.num=v;picking=false;renderRandom();if(S.snd&&actx)[784,1046.5].forEach((f,j)=>note(f,actx.currentTime+.03+j*.12,.5,"triangle",.16))};
+  step();
+}
+function randomAction(){({name:pickName,wheel:pickName,groups:makeGroups,dice:rollDice,coin:flipCoin,number:drawNumber})[S.rv]()}
+$("pRandom").onclick=e=>{
+  const rv=e.target.closest("[data-rv]");if(rv){if(picking)return;S.rv=rv.dataset.rv;store.set("rv",S.rv);renderRandom();return}
+  const a=e.target.closest("[data-a]");if(!a)return;
+  ({pick:pickName,groups:makeGroups,roll:rollDice,flip:flipCoin,num:drawNumber,editcls:openClasses,
+    reset:()=>{refill();S.counts[cls().name]={};store.set("counts",S.counts);S.pick="";S.pickInfo="";renderRandom()}})[a.dataset.a]();
+};
+$("pRandom").onchange=e=>{
+  const c=e.target.dataset.c;if(!c)return;const v=e.target;
+  if(c==="class"){S.ci=+v.value;store.set("ci",S.ci);S.pool=null;S.pick="";S.pickInfo="";S.groups=null}
+  else if(c==="norep"){S.noRepeat=v.checked;store.set("noRepeat",S.noRepeat);S.pickInfo=""}
+  else if(c==="fair"){S.fair=v.checked;store.set("fair",S.fair)}
+  else if(c==="size"){S.groupSize=Math.max(2,Math.min(10,+v.value||3));store.set("groupSize",S.groupSize)}
+  else if(c==="dice"){S.diceN=+v.value;S.dice=[];store.set("diceN",S.diceN)}
+  else if(c==="nmin"){S.nMin=Math.round(+v.value||0);store.set("nMin",S.nMin)}
+  else if(c==="nmax"){S.nMax=Math.round(+v.value||0);store.set("nMax",S.nMax)}
+  renderRandom();
+};
+function openClasses(){
   const draft=JSON.parse(JSON.stringify(S.classes));let cur=Math.min(S.ci,draft.length-1);
-  const save=()=>{draft[cur].name=$("cName").value;draft[cur].names=$("cList").value.split("\n").map(x=>x.trim()).filter(Boolean)};
-  const paint=()=>{$("cSel").innerHTML=draft.map((c,i)=>`<option value="${i}" ${i===cur?"selected":""}>${esc(c.name||"Ohne Namen")}</option>`).join("");$("cName").value=draft[cur].name;$("cList").value=draft[cur].names.join("\n");$("cDel").disabled=draft.length<2};
+  const parseAv=txt=>txt.split("\n").map(l=>l.split(/\s*(?:\+|,|;|&|\/|\bund\b|\band\b)\s*/).map(x=>x.trim()).filter(Boolean)).filter(p=>p.length===2);
+  const save=()=>{draft[cur].name=$("cName").value;draft[cur].names=$("cList").value.split("\n").map(x=>x.trim()).filter(Boolean);draft[cur].avoid=parseAv($("cAvoid").value)};
+  const paint=()=>{$("cSel").innerHTML=draft.map((c,i)=>`<option value="${i}" ${i===cur?"selected":""}>${esc(c.name||t("Ohne Namen"))}</option>`).join("");$("cName").value=draft[cur].name;$("cList").value=draft[cur].names.join("\n");$("cAvoid").value=(draft[cur].avoid||[]).map(p=>p.join(" + ")).join("\n");$("cDel").disabled=draft.length<2};
   paint();
   $("cSel").onchange=e=>{save();cur=+e.target.value;paint()};
-  $("cNew").onclick=()=>{save();draft.push({name:"Neue Klasse",names:[]});cur=draft.length-1;paint();$("cName").select()};
+  $("cNew").onclick=()=>{save();draft.push({name:t("Neue Klasse"),names:[],avoid:[]});cur=draft.length-1;paint();$("cName").select()};
   $("cDel").onclick=()=>{if(draft.length<2)return;draft.splice(cur,1);cur=Math.max(0,cur-1);paint()};
   $("cCancel").onclick=()=>$("cls").close();
-  $("cSave").onclick=()=>{save();for(const c of draft)c.name=(c.name||"").trim()||"Ohne Namen";S.classes=draft;S.ci=cur;store.set("classes",S.classes);store.set("ci",S.ci);S.pool=null;S.pick="";S.pickInfo="";S.groups=null;$("cls").close();render()};
+  $("cSave").onclick=()=>{save();for(const c of draft)c.name=(c.name||"").trim()||t("Ohne Namen");S.classes=draft;S.ci=cur;store.set("classes",S.classes);store.set("ci",S.ci);S.pool=null;S.pick="";S.pickInfo="";S.groups=null;$("cls").close();render()};
   $("cls").showModal();
-};
+}
 
 /* ---------- Hilfe, Export, Import ---------- */
 function openHelp(){$("hlp").showModal()}
 $("help").onclick=openHelp;$("hlpOk").onclick=()=>$("hlp").close();
 function exportData(){return JSON.stringify({app:"unterrichtstimer",version:1,plans:S.plans,classes:S.classes,settings:{style:S.style,tone:S.tone,vol:S.vol,snd:S.snd,pre:S.pre,auto:S.auto,wake:S.wake}},null,1)}
 $("exp").onclick=()=>{
-  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([exportData()],{type:"application/json"}));a.download="unterrichtstimer-daten.json";document.body.append(a);a.click();a.remove();$("impMsg").textContent="Datei „unterrichtstimer-daten.json“ wurde gespeichert."}
-  catch(e){$("impMsg").textContent="Speichern ist hier nicht möglich. Nutze „Als Text kopieren“."}
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([exportData()],{type:"application/json"}));a.download="unterrichtstimer-daten.json";document.body.append(a);a.click();a.remove();$("impMsg").textContent=t("Datei „unterrichtstimer-daten.json“ wurde gespeichert.")}
+  catch(e){$("impMsg").textContent=t("Speichern ist hier nicht möglich. Nutze „Als Text kopieren“.")}
 };
-$("expCopy").onclick=async()=>{try{await navigator.clipboard.writeText(exportData());$("impMsg").textContent="Kopiert. Füge den Text in eine Datei oder Mail ein."}catch(e){$("impMsg").textContent="Kopieren wurde vom Browser blockiert."}};
+$("expCopy").onclick=async()=>{try{await navigator.clipboard.writeText(exportData());$("impMsg").textContent=t("Kopiert. Füge den Text in eine Datei oder Mail ein.")}catch(e){$("impMsg").textContent=t("Kopieren wurde vom Browser blockiert.")}};
 $("imp").onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{
     const d=JSON.parse(await f.text());if(!d||d.app!=="unterrichtstimer")throw 0;
     let np=0,nc=0;
-    for(const p of d.plans||[]){if(!p||!Array.isArray(p.seq)||!p.seq.length)continue;const seq=p.seq.filter(q=>KINDS[q.kind]).map(q=>P(String(q.name||KINDS[q.kind].label).slice(0,80),q.kind,Math.max(1,Math.min(180,+q.min||5)),String(q.task||"").slice(0,300)));if(!seq.length)continue;let name=String(p.name||"Importiert").slice(0,80);if(S.plans.some(x=>x.name===name))name+=" (importiert)";S.plans.push({name,seq});np++}
-    for(const c of d.classes||[]){if(!c||!Array.isArray(c.names))continue;let name=String(c.name||"Klasse").slice(0,60);if(S.classes.some(x=>x.name===name))name+=" (importiert)";S.classes.push({name,names:c.names.map(n=>String(n).trim().slice(0,60)).filter(Boolean)});nc++}
+    for(const p of d.plans||[]){if(!p||!Array.isArray(p.seq)||!p.seq.length)continue;const seq=p.seq.filter(q=>KINDS[q.kind]).map(q=>P(String(q.name||KINDS[q.kind].label).slice(0,80),q.kind,Math.max(1,Math.min(180,+q.min||5)),String(q.task||"").slice(0,300)));if(!seq.length)continue;let name=String(p.name||"Importiert").slice(0,80);if(S.plans.some(x=>x.name===name))name+=t(" (importiert)");S.plans.push({name,seq});np++}
+    for(const c of d.classes||[]){if(!c||!Array.isArray(c.names))continue;let name=String(c.name||"Klasse").slice(0,60);if(S.classes.some(x=>x.name===name))name+=t(" (importiert)");S.classes.push({name,names:c.names.map(n=>String(n).trim().slice(0,60)).filter(Boolean)});nc++}
     store.set("plans",S.plans);store.set("classes",S.classes);
-    $("impMsg").textContent=`Importiert: ${np} Abläufe, ${nc} Klassen.`;render();
-  }catch(err){$("impMsg").textContent="Diese Datei konnte nicht gelesen werden. Bitte eine Exportdatei des Unterrichtstimers wählen."}
+    $("impMsg").textContent=tf("Importiert: {a} Abläufe, {b} Klassen.",{a:np,b:nc});render();
+  }catch(err){$("impMsg").textContent=t("Diese Datei konnte nicht gelesen werden. Bitte eine Exportdatei des Unterrichtstimers wählen.")}
   e.target.value="";
 };
+
+/* Dialoge: X oben, Klick daneben (nur Hilfe und Einstellungen), Esc */
+document.addEventListener("click",e=>{
+  const x=e.target.closest("[data-close]");if(x){x.closest("dialog").close();return}
+  const d=e.target;if(d.tagName==="DIALOG"&&(d.id==="set"||d.id==="hlp")){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}
+});
 
 if(S.idx>=S.seq.length)S.idx=0;
 S.dur=curDur();if(S.left>S.dur)S.left=S.dur;
 document.body.dataset.style="";
+applyLang();
+renderVis();
 render();
 setInterval(tick,200);
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
