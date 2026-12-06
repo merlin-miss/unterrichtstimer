@@ -58,25 +58,35 @@ button{cursor:pointer}
 .stage.warn .w{opacity:1}
 [data-style=neon] .stage .digits,[data-style=neon] .stage .phase{text-shadow:0 0 6px var(--cur),0 0 22px var(--cur),0 0 60px var(--cur)}
 [data-style=neon] .sty .d{text-shadow:0 0 6px var(--c1),0 0 18px var(--c1)}
-/* Letzte Minute: eigener Effekt je Stil */
-[data-style=tafel] .stage.warn{background:#3a2a22}
-[data-style=tafel] .stage.warn .digits{animation:wob .6s ease-in-out infinite}
-@keyframes wob{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg) scale(1.02)}}
-[data-style=nacht] .stage.warn{animation:edge 1.2s ease-in-out infinite}
-@keyframes edge{0%,100%{box-shadow:inset 0 0 0 0 #ff3b3b00}50%{box-shadow:inset 0 0 140px 14px #ff3b3b70}}
-[data-style=papier] .stage.warn{background:repeating-linear-gradient(-45deg,#e0261b1c 0 40px,transparent 40px 80px);background-size:113.14px 113.14px;animation:stripes 2.5s linear infinite}
-@keyframes stripes{to{background-position:113.14px 0}}
-[data-style=cyber] .stage.warn .digits{animation:glitch 1.4s steps(1) infinite}
-@keyframes glitch{0%{transform:none}6%{transform:translate(-7px,2px) skewX(-9deg);text-shadow:-9px 0 #ff2a6d,9px 0 #05d9e8}10%{transform:none}52%{transform:translate(6px,-3px);clip-path:inset(18% 0 42% 0)}56%{transform:none;clip-path:none}80%{transform:translateX(3px);text-shadow:6px 0 #f9f002,-6px 0 #ff2a6d}83%{transform:none}}
-[data-style=neon] .stage.warn .digits,[data-style=neon] .stage.warn .phase{animation:flick 2.6s linear infinite}
-@keyframes flick{0%,18%,24%,58%,66%,100%{opacity:1}19%,60%{opacity:.2}21%{opacity:.85}22%,63%{opacity:.35}}
-.run .stage.warn .spin{animation-duration:3.5s}
-.run .stage.warn .spin.r{animation-duration:2.4s}
-[data-style=steam] .stage.warn .digits{animation:shake .25s linear infinite}
-@keyframes shake{25%{transform:translate(1.5px,-1px)}75%{transform:translate(-1.5px,1px)}}
-.stage.warn .tw{animation-duration:.7s}
-[data-style=magie] .stage.warn .digits{animation:aura 1.6s ease-in-out infinite}
-@keyframes aura{50%{text-shadow:0 0 40px #ff5c8a,0 0 90px #ff8fd1}}
+/* Endspurt: ruhiger, deutlicher Hintergrundwechsel je Stil, kein Blinken */
+.stage{transition:background 3s}
+[data-style=tafel] .stage.warn{background:#4a2f26}
+[data-style=nacht] .stage.warn{box-shadow:inset 0 0 160px 10px #ff3b3b40;transition:box-shadow 3s,background 3s}
+[data-style=papier] .stage.warn{background:#fff6c9}
+.run .stage.warn .spin{animation-duration:9s}
+.run .stage.warn .spin.r{animation-duration:6s}
+.digits{transform-origin:50% 60%}
+body.sway .stage.warn .digits{animation:sway 3.2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+.stage.warn .fall{animation-duration:calc(var(--d) * .55)}
+/* Überraschungen im Endspurt */
+.egg{opacity:0;transition:opacity 1.2s}
+body.eggs .stage.warn .egg{opacity:1}
+body.eggs .stage.warn .egg.fly{animation:eggfly var(--t,16s) linear infinite}
+@keyframes eggfly{0%{transform:translate(-500px,0)}75%{transform:translate(2100px,var(--dy,0px))}100%{transform:translate(2100px,var(--dy,0px))}}
+body.eggs .stage.warn .egg.flyl{animation:eggflyl var(--t,16s) linear infinite}
+@keyframes eggflyl{0%{transform:translate(500px,0)}75%{transform:translate(-2100px,var(--dy,0px))}100%{transform:translate(-2100px,var(--dy,0px))}}
+.hop{transform-box:fill-box}
+body.eggs .stage.warn .hop{animation:hop .6s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-26px)}}
+.egg.draw path,.egg.draw circle,.egg.draw text{stroke-dasharray:1;stroke-dashoffset:1}
+body.eggs .stage.warn .egg.draw path,body.eggs .stage.warn .egg.draw circle{animation:draw 4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+body.eggs .stage.warn .egg.jump{animation:jump 7s ease-in-out infinite}
+@keyframes jump{0%,45%,100%{transform:translate(0,180px) rotate(-35deg)}60%{transform:translate(180px,-40px) rotate(10deg)}75%{transform:translate(340px,180px) rotate(55deg)}}
+body.eggs .stage.warn .egg.rise{animation:rise 40s linear forwards}
+@keyframes rise{from{transform:translate(0,420px)}to{transform:translate(260px,-120px)}}
+.egg.jump,.egg.rise{transform-box:view-box}
 .puff{transform-box:fill-box;transform-origin:center}
 .fall{transform-box:fill-box;transform-origin:center;animation:fall var(--d) linear infinite;animation-delay:var(--dl);animation-play-state:paused}
 .run .fall{animation-play-state:running}
@@ -86,7 +96,7 @@ button{cursor:pointer}
 .run .wave{animation:wave 6s ease-in-out infinite}
 @keyframes wave{50%{transform:translateX(40px)}}
 [data-style=herbst] .stage.warn .fall{animation-duration:calc(var(--d) * .3)}
-.stage.warn .puff{animation:puff 3s ease-out infinite}
+.stage.warn .puff{animation:puff 4.5s ease-out infinite}
 @keyframes puff{from{transform:translateY(40px) scale(.6);opacity:.9}to{transform:translateY(-160px) scale(1.6);opacity:0}}
 .deco,.deco svg{position:absolute;inset:0;width:100%;height:100%}
 .field{position:absolute;inset:0 auto 0 0;width:100%;background:color-mix(in srgb,var(--cur) var(--mix),transparent);transition:width .25s linear,background .5s}
@@ -100,7 +110,6 @@ button{cursor:pointer}
 [data-style=steam] .digits{font-size:min(20vw,34svh);letter-spacing:0}
 [data-style=fantasy] .digits{font-size:min(21vw,34svh);font-weight:700;letter-spacing:0}
 [data-style=magie] .digits{font-weight:700}
-.stage.warn .digits{animation:pulse 1s ease-in-out infinite}
 .stage.done .digits{color:var(--warn)}
 @keyframes pulse{50%{opacity:.6}}
 .sub{font-size:clamp(16px,1.8vw,21px);opacity:.9}
@@ -158,6 +167,7 @@ dialog h3{margin:22px 0 10px;font:700 19px/1.2 var(--df)}
 .plans select{flex:1 1 220px;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 10px}
 .plans button,.demo{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 14px}
 .meth{padding:10px;border-radius:12px;background:color-mix(in srgb,var(--c1) 14%,transparent)}
+.tot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px}.tot input{width:5em}.tot .hint{margin:0}
 .pname{display:grid;gap:4px;margin-bottom:14px;font-size:15px}
 .pname input,.row .t{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:0 10px;width:100%}
 .row{grid-template-columns:minmax(0,1fr) 150px 84px 44px 44px 44px!important;padding:10px;border-radius:12px;background:color-mix(in srgb,var(--panel) 60%,transparent)}
@@ -257,7 +267,7 @@ body.imm .stage:not(.v-ring):not(.v-sand) .digits{font-size:min(28vw,50svh)}
 body.imm .stage.v-sand .digits{font-size:min(18vw,38svh)}
 body.imm .stage.v-ring .digits{font-size:min(13vw,21svh)}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 72px 44px 44px 44px!important}.row select{grid-column:1/-1;grid-row:2}.ctl .gap{display:none}.top h1{flex:1}.top .seg{order:3;width:100%}}
-@media(prefers-reduced-motion:reduce){.field{transition:none}.stage.warn .digits,.stage.warn .phase,.stage.warn,.tw,.run .spin,.run .cloud,.stage.warn .puff,.fall,.run .wave{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.field{transition:none}.stage.warn .digits,.stage.warn .phase,.stage.warn,.tw,.egg,.run .spin,.run .cloud,.stage.warn .puff,.fall,.run .wave{animation:none!important}}
 </style>
 </head>
 <body data-style="tafel">
@@ -337,6 +347,9 @@ body.imm .stage.v-ring .digits{font-size:min(13vw,21svh)}
   <div class="plans meth"><select id="mSel" aria-label="Methode wählen"></select><button id="mAdd">Aus Methodensammlung hinzufügen</button></div>
   <label class="pname">Name des Ablaufs <input id="pName"></label>
   <div id="rows"></div>
+  <div class="plans tot"><label>Gesamtdauer des Ablaufs <input id="pTot" type="number" min="1" max="600"> min</label>
+    <button data-tot="45">45 min</button><button data-tot="90">90 min</button>
+    <button id="pFit" class="ok">Phasen anpassen</button><span class="hint" id="pSum" aria-live="polite"></span></div>
   <div class="dlgb">
     <button id="add">+ Phase</button>
     <span><button id="cancel">Abbrechen</button> <button id="save" class="ok">Speichern und starten</button></span>
@@ -359,7 +372,7 @@ body.imm .stage.v-ring .digits{font-size:min(13vw,21svh)}
     <section><h3>Modi</h3>
       <p><b>Countdown</b>: Zeit wählen oder eigene Zeit eingeben, dann Start.</p>
       <p><b>Stoppuhr</b>: zählt hoch, mit Rundenzeiten (Taste L).</p>
-      <p><b>Ablauf</b>: Phasen nacheinander, z. B. Einzelarbeit → Partnerarbeit. Unter „Abläufe“ Vorlagen wählen, ändern oder neu anlegen. Ein Arbeitsauftrag pro Phase erscheint groß auf dem Bildschirm.</p>
+      <p><b>Ablauf</b>: Phasen nacheinander, z. B. Einzelarbeit → Partnerarbeit. Unter „Abläufe“ Vorlagen wählen, ändern oder neu anlegen. Ein Arbeitsauftrag pro Phase erscheint groß auf dem Bildschirm. Über „Gesamtdauer“ passt du alle Phasen auf z. B. 45 oder 90 Minuten an.</p>
       <p><b>Pause bis</b>: Pause für einige Minuten oder bis zu einer Uhrzeit.</p>
       <p><b>Prüfung</b>: Restzeit, Abgabezeit und Hinweise bei 30, 15, 10 und 5 Minuten.</p>
       <p><b>Lautstärke</b>: Ampel über das Mikrofon. Es wird nichts aufgenommen oder gespeichert.</p>
@@ -368,7 +381,7 @@ body.imm .stage.v-ring .digits{font-size:min(13vw,21svh)}
     <section><h3>Tasten</h3>
       <p>Leertaste: Start, Pause, im Zufallsmodus Name ziehen<br>← →: vorherige oder nächste Phase<br>+ −: eine Minute mehr oder weniger<br>R: zurücksetzen · L: Runde<br>F: Vollbild · S: Einstellungen · H: Hilfe</p>
       <h3>Tipps</h3>
-      <p>Auf dem Beamer am besten Vollbild (F) nutzen, die Menüs blenden sich aus, bis du die Maus bewegst. In der letzten Minute verändert sich die Anzeige je nach Stil, das lässt sich unter Einstellungen testen.</p>
+      <p>Auf dem Beamer am besten Vollbild (F) nutzen, die Menüs blenden sich aus, bis du die Maus bewegst. Im Endspurt kurz vor Ende verändert sich der Hintergrund je nach Stil, mit kleinen Überraschungen. Länge und Effekte stellst du unter Einstellungen ein.</p>
       <p>Auf dem Tablet: Tippen startet oder pausiert, nach links oder rechts wischen wechselt die Phase, nach oben oder unten wischen ändert die Zeit um eine Minute.</p>
       <p>Alle Daten bleiben in diesem Browser. Mit „Exportieren“ sicherst du sie oder gibst sie weiter.</p>
       <p>Für die Lautstärke-Ampel öffne die Datei in Chrome, Edge, Firefox oder Safari und erlaube das Mikrofon. Ohne Internet erscheinen die Schriften in einer Ersatzschrift, alles andere funktioniert.</p>
@@ -391,17 +404,23 @@ body.imm .stage.v-ring .digits{font-size:min(13vw,21svh)}
   <div class="opts">
     <label><input type="checkbox" id="snd"> Ton am Ende einer Phase</label>
     <label>Lautstärke <input type="range" id="vol" min="0" max="100"></label>
-    <label><input type="checkbox" id="pre"> Leiser Hinweiston eine Minute vor Ende</label>
     <label><input type="checkbox" id="auto"> Automatisch zur nächsten Phase wechseln</label>
     <label><input type="checkbox" id="wake"> Bildschirm wach halten, solange der Timer läuft</label>
   </div>
+  <h3>Endspurt</h3>
+  <p class="hint">Der Endspurt ist die Zeit kurz vor Ende einer Phase. Der Hintergrund verändert sich dann ruhig und passend zum Stil.</p>
+  <div class="seg vsel" id="endSel"><button data-e="0">Aus</button><button data-e="30">30 s</button><button data-e="60">1 min</button><button data-e="120">2 min</button><button data-e="180">3 min</button><button data-e="300">5 min</button></div>
+  <div class="opts">
+    <label><input type="checkbox" id="pre"> Hinweiston zu Beginn des Endspurts</label>
+    <label><input type="checkbox" id="sway"> Ziffern wackeln leicht</label>
+    <label><input type="checkbox" id="eggs"> Überraschungen im Hintergrund</label>
+  </div>
+  <p class="hint">Spielt den Endspurt im aktuellen Stil ab, damit du den Effekt siehst.</p>
+  <button id="demo" class="demo">Endspurt testen</button>
   <h3>Teilen und sichern</h3>
   <p class="hint">Speichere deine Abläufe, Klassen und Einstellungen als Datei, zum Sichern oder für Kolleginnen und Kollegen. Beim Importieren werden Abläufe und Klassen ergänzt, nichts wird gelöscht.</p>
   <div class="plans"><button id="exp">Exportieren</button><button id="expCopy">Als Text kopieren</button><label class="filebtn">Importieren <input type="file" id="imp" accept=".json,application/json"></label></div>
   <p class="hint" id="impMsg" aria-live="polite"></p>
-  <h3>Vorschau</h3>
-  <p class="hint">Spielt die letzte Minute im aktuellen Stil ab, damit du den Effekt siehst.</p>
-  <button id="demo" class="demo">Letzte Minute testen</button>
   <div class="dlgb"><span></span><button class="ok" id="setOk">Fertig</button></div>
 </dialog>
 
@@ -421,7 +440,7 @@ const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem("ut-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("ut-"+k,JSON.stringify(v))}catch(e){}}};
 /* ---------- Sprache ---------- */
 let LANG=store.get("lang",(navigator.language||"de").toLowerCase().startsWith("de")?"de":"en");
-const EN={" (Kopie)":" (copy)"," (importiert)":" (imported)"," · Ende ca. {c} Uhr":" · ends approx. {c}"," · angehalten":" · stopped"," · bereit":" · ready"," · danach {n} ({m} min)":" · next: {n} ({m} min)"," · letzte Phase":" · last phase"," · pausiert":" · paused"," · unterbrochen":" · interrupted","+ Phase":"+ Phase","+ −: eine Minute mehr oder weniger":"+ −: one minute more or less","+1 Minute":"+1 minute","−1 Minute":"−1 minute",": Ampel über das Mikrofon. Es wird nichts aufgenommen oder gespeichert.":": traffic light using the microphone. Nothing is recorded or stored.",": Namen ziehen oder Gruppen bilden. Klassenlisten unter „Klassen bearbeiten“.":": pick names, spin the wheel, form groups, roll dice, flip a coin or draw a number. Class lists under “Edit classes”.",": Pause für einige Minuten oder bis zu einer Uhrzeit.":": a break for a few minutes or until a set time.",": Phasen nacheinander, z. B. Einzelarbeit → Partnerarbeit. Unter „Abläufe“ Vorlagen wählen, ändern oder neu anlegen. Ein Arbeitsauftrag pro Phase erscheint groß auf dem Bildschirm.":": phases one after another, e.g. individual work → pair work. Under “Lesson plans” choose, edit or create templates, or add a method from the library. A task per phase is shown large on screen.",": Restzeit, Abgabezeit und Hinweise bei 30, 15, 10 und 5 Minuten.":": time left, hand-in time and notices at 30, 15, 10 and 5 minutes.",": Zeit wählen oder eigene Zeit eingeben, dann Start.":": choose a time or enter your own, then start.",": zählt hoch, mit Rundenzeiten (Taste L).":": counts up, with lap times (key L).","Abbrechen":"Cancel","Ablauf":"Lesson plan","Ablauf wählen":"Choose lesson plan","Abläufe":"Lesson plans","Abläufe und Vorlagen":"Lesson plans and templates","Alle Daten bleiben in diesem Browser. Mit „Exportieren“ sicherst du sie oder gibst sie weiter.":"All data stays in this browser. Use “Export” to back it up or share it.","Alle waren dran. Neue Runde!":"Everyone has had a turn. New round!","Alle zurück in den Topf":"Put everyone back","Als Text kopieren":"Copy as text","Ampel ist aus":"Traffic light is off","Angenehm leise":"Nice and quiet","Anhören":"Listen","Animation":"Animation","Anzahl":"Number","Anzeige der Restzeit":"Time display","Arbeitsauftrag":"Task","Arbeitsauftrag (optional, wird groß angezeigt)":"Task (optional, shown large)","Arcade":"Arcade","Aus Methodensammlung hinzufügen":"Add from method library","Automatisch zur nächsten Phase wechseln":"Move to the next phase automatically","Beginn {a} · Abgabe {b} Uhr · jetzt {c}":"Start {a} · hand-in {b} · now {c}","Bildschirm wach halten, solange der Timer läuft":"Keep the screen awake while the timer runs","Countdown":"Countdown","Cyberpunk":"Cyberpunk","Datei „unterrichtstimer-daten.json“ wurde gespeichert.":"File “unterrichtstimer-daten.json” saved.","Dauer":"Duration","Dauer {m} min · Abgabe wäre um {b} Uhr":"Duration {m} min · hand-in would be at {b}","Die Namen bleiben nur in diesem Browser gespeichert.":"Names are stored in this browser only.","Die Zeit läuft wieder, sobald es grün ist":"The quiet timer restarts once it is green","Diese Datei konnte nicht gelesen werden. Bitte eine Exportdatei des Unterrichtstimers wählen.":"This file could not be read. Please choose an export file from this timer.","Drehen":"Spin","Dreiklang":"Triad","Duplizieren":"Duplicate","Eigene Zeit":"Custom time","Eine Minute mehr (+)":"One minute more (+)","Eine Minute weniger (−)":"One minute less (−)","Einstellungen":"Settings","Einstellungen (S)":"Settings (S)","Einzelarbeit":"Individual work","Empfindlichkeit":"Sensitivity","Ende um {c} Uhr":"Ends at {c}","Etwas leiser, bitte":"A bit quieter, please","Exportieren":"Export","F: Vollbild · S: Einstellungen · H: Hilfe":"F: full screen · S: settings · H: help","Fantasy":"Fantasy","Farbfläche":"Colour field","Fertig":"Done","Flüstern":"Whisper","Frühling":"Spring","Für die Lautstärke-Ampel öffne die Datei in Chrome, Edge, Firefox oder Safari und erlaube das Mikrofon. Ohne Internet erscheinen die Schriften in einer Ersatzschrift, alles andere funktioniert.":"For the noise light, open the timer in Chrome, Edge, Firefox or Safari and allow the microphone. Without internet, fonts fall back to system fonts; everything else works.","Glocke":"Bell","Glücksrad":"Wheel","Gruppe {n}":"Group {n}","Gruppen":"Groups","Gruppen bilden":"Make groups","Gruppen zu":"Groups of","Gruppen zu {n}":"groups of {n}","Gruppenarbeit":"Group work","Harfe":"Harp","Herbst":"Autumn","Hilfe":"Help","Hilfe (H)":"Help (H)","Hinweis":"Note","Importieren":"Import","Importiert: {a} Abläufe, {b} Klassen.":"Imported: {a} lesson plans, {b} classes.","Kein Zugriff auf das Mikrofon. In der Claude-Vorschau ist es gesperrt. Öffne den Timer direkt im Browser und erlaube das Mikrofon.":"No access to the microphone. It is blocked in the Claude preview. Open the timer directly in your browser and allow the microphone.","Keine Namen in dieser Klasse":"No names in this class","Klangschale":"Singing bowl","Klasse":"Class","Klasse wählen":"Choose class","Klassen bearbeiten":"Edit classes","Klingelton am Phasenende":"Sound at the end of a phase","Kopf":"Heads","Kopieren wurde vom Browser blockiert.":"Copying was blocked by the browser.","Kopiert. Füge den Text in eine Datei oder Mail ein.":"Copied. Paste the text into a file or email.","Kreidetafel":"Chalkboard","Kreis":"Circle","Lautstärke":"Noise","Leertaste Start/Pause · ← → Phase · + − Minute · F Vollbild · S Einstellungen · H Hilfe":"Space start/pause · ← → phase · + − minute · F full screen · S settings · H help","Leertaste: Start, Pause, im Zufallsmodus Name ziehen":"Space: start, pause, in random mode pick/roll","Leiser Hinweiston eine Minute vor Ende":"Soft reminder one minute before the end","Letzte Minute testen":"Preview last minute","Läuft":"Running","Löschen":"Delete","Magie":"Magic","Maus bewegen oder tippen zeigt die Menüs":"Move the mouse or tap to show the menus","Methode wählen":"Choose method","Mikrofon nicht verfügbar":"Microphone unavailable","Mikrofon starten":"Start microphone","Mikrofon stoppen":"Stop microphone","Minuten":"Minutes","Modi":"Modes","Modus":"Mode","Münze":"Coin","Münze werfen":"Flip coin","Nach oben":"Move up","Nach unten":"Move down","Nachtbeamer":"Night projector","Name":"Name","Name der Klasse":"Class name","Name der Phase":"Phase name","Name des Ablaufs":"Lesson plan name","Name ziehen":"Pick a name","Namen, einer pro Zeile":"Names, one per line","Neon":"Neon","Neu":"New","Neue Klasse":"New class","Neuer Ablauf":"New lesson plan","Nicht alle Wünsche „nicht zusammen“ ließen sich erfüllen.":"Not every “keep apart” rule could be met.","Nicht in eine Gruppe, ein Paar pro Zeile (z. B. Ben + Finn)":"Keep apart, one pair per line (e.g. Ben + Finn)","Noch {m} Minuten":"{m} minutes left","Nächste Phase (→)":"Next phase (→)","Ohne Namen":"Untitled","Papier":"Paper","Partnerarbeit":"Pair work","Pause":"Pause","Pause bis":"Break","Pause starten":"Start break","Pausiert":"Paused","Phase löschen":"Delete phase","Phase {a} von {b}":"Phase {a} of {b}","Phase {n}: {name}":"Phase {n}: {name}","Plenum":"Whole class","Prüfung":"Exam","Prüfung starten":"Start exam","R: zurücksetzen · L: Runde":"R: reset · L: lap","Ruhig seit {z}":"Quiet for {z}","Ruhige Anzeige":"Calm display","Runde":"Lap","Runde (L)":"Lap (L)","Runde {n}":"Lap {n}","Sanduhr":"Hourglass","Schließen":"Close","Schließen (Esc)":"Close (Esc)","Schnell:":"Quick:","Schulgong":"School chime","Sekunden":"Seconds","Setzen":"Set","So funktioniert der Unterrichtstimer":"How the Classroom Timer works","Sommer":"Summer","Sozialform":"Format","Speichere deine Abläufe, Klassen und Einstellungen als Datei, zum Sichern oder für Kolleginnen und Kollegen. Beim Importieren werden Abläufe und Klassen ergänzt, nichts wird gelöscht.":"Save your lesson plans, classes and settings as a file, as a backup or for colleagues. Importing adds lesson plans and classes; nothing is deleted.","Speichern":"Save","Speichern ist hier nicht möglich. Nutze „Als Text kopieren“.":"Saving is not possible here. Use “Copy as text”.","Speichern und starten":"Save and start","Spielt die letzte Minute im aktuellen Stil ab, damit du den Effekt siehst.":"Plays the last minute in the current style so you can see the effect.","Spieluhr":"Music box","Start":"Start","Starte das Mikrofon. Die Messung bleibt auf diesem Gerät, es wird nichts aufgenommen.":"Start the microphone. Measuring stays on this device; nothing is recorded.","Steampunk":"Steampunk","Stil":"Style","Stoppuhr":"Stopwatch","Summe {n}":"Total {n}","Tasten":"Keys","Teilen und sichern":"Share and back up","Tipps":"Tips","Ton am Ende einer Phase":"Sound at the end of a phase","Ton und Ablauf":"Sound and flow","Unterrichtstimer":"Classroom Timer","Verstanden":"Got it","Vollbild":"Full screen","Vollbild (F)":"Full screen (F)","Vollbild beenden (F oder Esc)":"Exit full screen (F or Esc)","Vorherige Phase (←)":"Previous phase (←)","Vorschau":"Preview","Warnton bei Rot":"Alarm on red","Wecker":"Alarm clock","Weiter":"Resume","Weiter geht es um {c} Uhr":"We continue at {c}","Wer ist dran?":"Who's next?","Wer selten dran war, wird eher gezogen":"People picked less often are more likely to be picked","Winter":"Winter","Würfel":"Dice","Würfeln":"Roll","Zahl":"Tails","Zahl ziehen":"Draw number","Zeit ist um":"Time's up","Zeit ist um · Weiter mit „{n}“":"Time's up · next: “{n}”","Ziel":"Target","Zu laut!":"Too loud!","Zufall":"Random","Zufallszahl von {a} bis {b}":"Random number from {a} to {b}","Zurück":"Back","Zurücksetzen":"Reset","Zurücksetzen (R)":"Reset (R)","bis":"to","faire Gewichtung":"fair weighting","gesamt {g}":"total {g}","oder bis":"or until","ohne Wiederholung":"no repeats","von":"from","z. B. Hilfsmittel: Taschenrechner, Formelsammlung":"e.g. allowed: calculator, formula sheet","{a} von {b} noch im Topf":"{a} of {b} still to go","{b} Namen":"{b} names","{n} Gruppen":"{n} groups","← →: vorherige oder nächste Phase":"← →: previous or next phase","Neu starten":"Restart","Anhalten":"Stop","Stoppuhr läuft":"Stopwatch running","angehalten":"stopped","Bereit":"Ready","Hilfsmittel: Taschenrechner, Formelsammlung":"Allowed: calculator, formula sheet","Zahl (Zufall)":"Number","Sprache":"Language","Wischen":"Swipe","Auf dem Tablet: Tippen startet oder pausiert, nach links oder rechts wischen wechselt die Phase, nach oben oder unten wischen ändert die Zeit um eine Minute.":"On a tablet: tap to start or pause, swipe left or right to change phase, swipe up or down for ±1 minute.","Auf dem Beamer am besten Vollbild (F) nutzen, die Menüs blenden sich aus, bis du die Maus bewegst. In der letzten Minute verändert sich die Anzeige je nach Stil, das lässt sich unter Einstellungen testen.":"On a projector, use full screen (F); the menus hide until you move the mouse. In the last minute the display changes depending on the style; you can test this in the settings.","Zufallszahl":"Number"};
+const EN={" (Kopie)":" (copy)"," (importiert)":" (imported)"," · Ende ca. {c} Uhr":" · ends approx. {c}"," · angehalten":" · stopped"," · bereit":" · ready"," · danach {n} ({m} min)":" · next: {n} ({m} min)"," · letzte Phase":" · last phase"," · pausiert":" · paused"," · unterbrochen":" · interrupted","+ Phase":"+ Phase","+ −: eine Minute mehr oder weniger":"+ −: one minute more or less","+1 Minute":"+1 minute","−1 Minute":"−1 minute",": Ampel über das Mikrofon. Es wird nichts aufgenommen oder gespeichert.":": traffic light using the microphone. Nothing is recorded or stored.",": Namen ziehen oder Gruppen bilden. Klassenlisten unter „Klassen bearbeiten“.":": pick names, spin the wheel, form groups, roll dice, flip a coin or draw a number. Class lists under “Edit classes”.",": Pause für einige Minuten oder bis zu einer Uhrzeit.":": a break for a few minutes or until a set time.",": Phasen nacheinander, z. B. Einzelarbeit → Partnerarbeit. Unter „Abläufe“ Vorlagen wählen, ändern oder neu anlegen. Ein Arbeitsauftrag pro Phase erscheint groß auf dem Bildschirm. Über „Gesamtdauer“ passt du alle Phasen auf z. B. 45 oder 90 Minuten an.":": phases one after another, e.g. individual work → pair work. Under “Lesson plans” choose, edit or create templates, or add a method from the library. A task per phase is shown large on screen. Use “Total length” to fit all phases to e.g. 45 or 90 minutes.",": Restzeit, Abgabezeit und Hinweise bei 30, 15, 10 und 5 Minuten.":": time left, hand-in time and notices at 30, 15, 10 and 5 minutes.",": Zeit wählen oder eigene Zeit eingeben, dann Start.":": choose a time or enter your own, then start.",": zählt hoch, mit Rundenzeiten (Taste L).":": counts up, with lap times (key L).","Abbrechen":"Cancel","Ablauf":"Lesson plan","Ablauf wählen":"Choose lesson plan","Abläufe":"Lesson plans","Abläufe und Vorlagen":"Lesson plans and templates","Alle Daten bleiben in diesem Browser. Mit „Exportieren“ sicherst du sie oder gibst sie weiter.":"All data stays in this browser. Use “Export” to back it up or share it.","Alle waren dran. Neue Runde!":"Everyone has had a turn. New round!","Alle zurück in den Topf":"Put everyone back","Als Text kopieren":"Copy as text","Ampel ist aus":"Traffic light is off","Angenehm leise":"Nice and quiet","Anhören":"Listen","Animation":"Animation","Anzahl":"Number","Anzeige der Restzeit":"Time display","Arbeitsauftrag":"Task","Arbeitsauftrag (optional, wird groß angezeigt)":"Task (optional, shown large)","Arcade":"Arcade","Aus Methodensammlung hinzufügen":"Add from method library","Automatisch zur nächsten Phase wechseln":"Move to the next phase automatically","Beginn {a} · Abgabe {b} Uhr · jetzt {c}":"Start {a} · hand-in {b} · now {c}","Bildschirm wach halten, solange der Timer läuft":"Keep the screen awake while the timer runs","Countdown":"Countdown","Cyberpunk":"Cyberpunk","Datei „unterrichtstimer-daten.json“ wurde gespeichert.":"File “unterrichtstimer-daten.json” saved.","Dauer":"Duration","Dauer {m} min · Abgabe wäre um {b} Uhr":"Duration {m} min · hand-in would be at {b}","Die Namen bleiben nur in diesem Browser gespeichert.":"Names are stored in this browser only.","Die Zeit läuft wieder, sobald es grün ist":"The quiet timer restarts once it is green","Diese Datei konnte nicht gelesen werden. Bitte eine Exportdatei des Unterrichtstimers wählen.":"This file could not be read. Please choose an export file from this timer.","Drehen":"Spin","Dreiklang":"Triad","Duplizieren":"Duplicate","Eigene Zeit":"Custom time","Eine Minute mehr (+)":"One minute more (+)","Eine Minute weniger (−)":"One minute less (−)","Einstellungen":"Settings","Einstellungen (S)":"Settings (S)","Einzelarbeit":"Individual work","Empfindlichkeit":"Sensitivity","Ende um {c} Uhr":"Ends at {c}","Etwas leiser, bitte":"A bit quieter, please","Exportieren":"Export","F: Vollbild · S: Einstellungen · H: Hilfe":"F: full screen · S: settings · H: help","Fantasy":"Fantasy","Farbfläche":"Colour field","Fertig":"Done","Flüstern":"Whisper","Frühling":"Spring","Für die Lautstärke-Ampel öffne die Datei in Chrome, Edge, Firefox oder Safari und erlaube das Mikrofon. Ohne Internet erscheinen die Schriften in einer Ersatzschrift, alles andere funktioniert.":"For the noise light, open the timer in Chrome, Edge, Firefox or Safari and allow the microphone. Without internet, fonts fall back to system fonts; everything else works.","Glocke":"Bell","Glücksrad":"Wheel","Gruppe {n}":"Group {n}","Gruppen":"Groups","Gruppen bilden":"Make groups","Gruppen zu":"Groups of","Gruppen zu {n}":"groups of {n}","Gruppenarbeit":"Group work","Harfe":"Harp","Herbst":"Autumn","Hilfe":"Help","Hilfe (H)":"Help (H)","Hinweis":"Note","Importieren":"Import","Importiert: {a} Abläufe, {b} Klassen.":"Imported: {a} lesson plans, {b} classes.","Kein Zugriff auf das Mikrofon. In der Claude-Vorschau ist es gesperrt. Öffne den Timer direkt im Browser und erlaube das Mikrofon.":"No access to the microphone. It is blocked in the Claude preview. Open the timer directly in your browser and allow the microphone.","Keine Namen in dieser Klasse":"No names in this class","Klangschale":"Singing bowl","Klasse":"Class","Klasse wählen":"Choose class","Klassen bearbeiten":"Edit classes","Klingelton am Phasenende":"Sound at the end of a phase","Kopf":"Heads","Kopieren wurde vom Browser blockiert.":"Copying was blocked by the browser.","Kopiert. Füge den Text in eine Datei oder Mail ein.":"Copied. Paste the text into a file or email.","Kreidetafel":"Chalkboard","Kreis":"Circle","Lautstärke":"Noise","Leertaste Start/Pause · ← → Phase · + − Minute · F Vollbild · S Einstellungen · H Hilfe":"Space start/pause · ← → phase · + − minute · F full screen · S settings · H help","Leertaste: Start, Pause, im Zufallsmodus Name ziehen":"Space: start, pause, in random mode pick/roll","Läuft":"Running","Löschen":"Delete","Magie":"Magic","Maus bewegen oder tippen zeigt die Menüs":"Move the mouse or tap to show the menus","Methode wählen":"Choose method","Mikrofon nicht verfügbar":"Microphone unavailable","Mikrofon starten":"Start microphone","Mikrofon stoppen":"Stop microphone","Minuten":"Minutes","Modi":"Modes","Modus":"Mode","Münze":"Coin","Münze werfen":"Flip coin","Nach oben":"Move up","Nach unten":"Move down","Nachtbeamer":"Night projector","Name":"Name","Name der Klasse":"Class name","Name der Phase":"Phase name","Name des Ablaufs":"Lesson plan name","Name ziehen":"Pick a name","Namen, einer pro Zeile":"Names, one per line","Neon":"Neon","Neu":"New","Neue Klasse":"New class","Neuer Ablauf":"New lesson plan","Nicht alle Wünsche „nicht zusammen“ ließen sich erfüllen.":"Not every “keep apart” rule could be met.","Nicht in eine Gruppe, ein Paar pro Zeile (z. B. Ben + Finn)":"Keep apart, one pair per line (e.g. Ben + Finn)","Noch {m} Minuten":"{m} minutes left","Nächste Phase (→)":"Next phase (→)","Ohne Namen":"Untitled","Papier":"Paper","Partnerarbeit":"Pair work","Pause":"Pause","Pause bis":"Break","Pause starten":"Start break","Pausiert":"Paused","Phase löschen":"Delete phase","Phase {a} von {b}":"Phase {a} of {b}","Phase {n}: {name}":"Phase {n}: {name}","Plenum":"Whole class","Prüfung":"Exam","Prüfung starten":"Start exam","R: zurücksetzen · L: Runde":"R: reset · L: lap","Ruhig seit {z}":"Quiet for {z}","Ruhige Anzeige":"Calm display","Runde":"Lap","Runde (L)":"Lap (L)","Runde {n}":"Lap {n}","Sanduhr":"Hourglass","Schließen":"Close","Schließen (Esc)":"Close (Esc)","Schnell:":"Quick:","Schulgong":"School chime","Sekunden":"Seconds","Setzen":"Set","So funktioniert der Unterrichtstimer":"How the Classroom Timer works","Sommer":"Summer","Sozialform":"Format","Speichere deine Abläufe, Klassen und Einstellungen als Datei, zum Sichern oder für Kolleginnen und Kollegen. Beim Importieren werden Abläufe und Klassen ergänzt, nichts wird gelöscht.":"Save your lesson plans, classes and settings as a file, as a backup or for colleagues. Importing adds lesson plans and classes; nothing is deleted.","Speichern":"Save","Speichern ist hier nicht möglich. Nutze „Als Text kopieren“.":"Saving is not possible here. Use “Copy as text”.","Speichern und starten":"Save and start","Spieluhr":"Music box","Start":"Start","Starte das Mikrofon. Die Messung bleibt auf diesem Gerät, es wird nichts aufgenommen.":"Start the microphone. Measuring stays on this device; nothing is recorded.","Steampunk":"Steampunk","Stil":"Style","Stoppuhr":"Stopwatch","Summe {n}":"Total {n}","Tasten":"Keys","Teilen und sichern":"Share and back up","Tipps":"Tips","Ton am Ende einer Phase":"Sound at the end of a phase","Ton und Ablauf":"Sound and flow","Unterrichtstimer":"Classroom Timer","Verstanden":"Got it","Vollbild":"Full screen","Vollbild (F)":"Full screen (F)","Vollbild beenden (F oder Esc)":"Exit full screen (F or Esc)","Vorherige Phase (←)":"Previous phase (←)","Vorschau":"Preview","Warnton bei Rot":"Alarm on red","Wecker":"Alarm clock","Weiter":"Resume","Weiter geht es um {c} Uhr":"We continue at {c}","Wer ist dran?":"Who's next?","Wer selten dran war, wird eher gezogen":"People picked less often are more likely to be picked","Winter":"Winter","Würfel":"Dice","Würfeln":"Roll","Zahl":"Tails","Zahl ziehen":"Draw number","Zeit ist um":"Time's up","Zeit ist um · Weiter mit „{n}“":"Time's up · next: “{n}”","Ziel":"Target","Zu laut!":"Too loud!","Zufall":"Random","Zufallszahl von {a} bis {b}":"Random number from {a} to {b}","Zurück":"Back","Zurücksetzen":"Reset","Zurücksetzen (R)":"Reset (R)","bis":"to","faire Gewichtung":"fair weighting","gesamt {g}":"total {g}","oder bis":"or until","ohne Wiederholung":"no repeats","von":"from","z. B. Hilfsmittel: Taschenrechner, Formelsammlung":"e.g. allowed: calculator, formula sheet","{a} von {b} noch im Topf":"{a} of {b} still to go","{b} Namen":"{b} names","{n} Gruppen":"{n} groups","← →: vorherige oder nächste Phase":"← →: previous or next phase","Neu starten":"Restart","Anhalten":"Stop","Stoppuhr läuft":"Stopwatch running","angehalten":"stopped","Bereit":"Ready","Hilfsmittel: Taschenrechner, Formelsammlung":"Allowed: calculator, formula sheet","Zahl (Zufall)":"Number","Sprache":"Language","Wischen":"Swipe","Auf dem Tablet: Tippen startet oder pausiert, nach links oder rechts wischen wechselt die Phase, nach oben oder unten wischen ändert die Zeit um eine Minute.":"On a tablet: tap to start or pause, swipe left or right to change phase, swipe up or down for ±1 minute.","Auf dem Beamer am besten Vollbild (F) nutzen, die Menüs blenden sich aus, bis du die Maus bewegst. Im Endspurt kurz vor Ende verändert sich der Hintergrund je nach Stil, mit kleinen Überraschungen. Länge und Effekte stellst du unter Einstellungen ein.":"On a projector, use full screen (F); the menus hide until you move the mouse. In the final stretch before the end the background changes depending on the style, with little surprises. Set length and effects in the settings.","Zufallszahl":"Number","Endspurt":"Final stretch","Der Endspurt ist die Zeit kurz vor Ende einer Phase. Der Hintergrund verändert sich dann ruhig und passend zum Stil.":"The final stretch is the time just before a phase ends. The background then changes calmly to match the style.","Aus":"Off","Hinweiston zu Beginn des Endspurts":"Soft sound when the final stretch begins","Ziffern wackeln leicht":"Digits sway gently","Überraschungen im Hintergrund":"Surprises in the background","Spielt den Endspurt im aktuellen Stil ab, damit du den Effekt siehst.":"Plays the final stretch in the current style so you can see the effect.","Endspurt testen":"Preview final stretch","Im Endspurt kurz vor Ende verändert sich der Hintergrund je nach Stil, mit kleinen Überraschungen. Länge und Effekte stellst du unter Einstellungen ein.":"In the final stretch the background changes depending on the style, with little surprises. Set length and effects in the settings.","Fast geschafft!":"Almost done!","Gesamtdauer des Ablaufs":"Total length of the lesson plan","Phasen anpassen":"Fit phases","Summe der Phasen: {g} min":"Phases add up to {g} min","Summe der Phasen: {g} min · Ziel {z} min":"Phases add up to {g} min · target {z} min"};
 const t=x=>LANG==="en"&&EN[x]||x;
 const tf=(x,o)=>t(x).replace(/\{(\w+)\}/g,(_,k)=>o[k]);
 
@@ -499,7 +518,31 @@ Object.assign(SCENES,{
     s+=`<g>${Array.from({length:40},()=>`<ellipse cx="${(r()*1600).toFixed(0)}" cy="${(800+r()*90).toFixed(0)}" rx="12" ry="5" fill="${["#f2a33a","#e0604f","#c9b458"][Math.floor(r()*3)]}"/>`).join("")}</g>`;
     return s+falling(r,40,leaf,8,16)+`<rect class="w" width="1600" height="900" fill="url(#hglow)"/>`}
 });
-function scene(){const f=SCENES[S.style];$("deco").innerHTML=f?`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${f()}</svg>`:""}
+/* ---------- Endspurt: Hintergrund und Überraschungen je Stil ---------- */
+const EGGS={
+  tafel:()=>`<g class="w" fill="none" stroke="#f3efe2" stroke-width="5" stroke-linecap="round" opacity=".55"><circle cx="160" cy="150" r="55"/>${Array.from({length:10},(_,i)=>{const a=i*36*Math.PI/180;return `<path d="M${(160+75*Math.cos(a)).toFixed(0)} ${(150+75*Math.sin(a)).toFixed(0)}L${(160+105*Math.cos(a)).toFixed(0)} ${(150+105*Math.sin(a)).toFixed(0)}"/>`}).join("")}<path d="M60 780q60-40 120 0t120 0t120 0M1180 820q50-30 100 0t100 0t100 0"/></g>
+    <text class="w" x="1540" y="840" text-anchor="end" font-family="Kalam,cursive" font-size="70" fill="#f3efe2" opacity=".7">${esc(t("Fast geschafft!"))}</text>
+    <g class="egg draw" fill="none" stroke="#f2d46b" stroke-width="8" stroke-linecap="round"><circle pathLength="1" cx="1400" cy="230" r="95"/><path pathLength="1" d="M1365 205v18M1435 205v18"/><path pathLength="1" d="M1345 260q55 50 110 0"/></g>`,
+  nacht:()=>`<defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#ff7a59" stop-opacity="0"/><stop offset="1" stop-color="#ff7a59" stop-opacity=".38"/></linearGradient></defs><rect class="w" width="1600" height="900" fill="url(#dawn)"/>
+    <g class="egg fly" style="--t:8s;--dy:420px"><path d="M-210 70L100 120" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/><circle cx="100" cy="120" r="7" fill="#fff"/></g>`,
+  papier:()=>`<g class="w" stroke="#9cc3ea" stroke-width="2" opacity=".55">${Array.from({length:17},(_,i)=>`<line x1="0" x2="1600" y1="${60+i*50}" y2="${60+i*50}"/>`).join("")}<line x1="180" x2="180" y1="0" y2="900" stroke="#e0261b" stroke-width="3"/></g>
+    <g class="egg fly" style="--t:13s;--dy:-260px"><path d="M-40 640h-260" stroke="#111" stroke-width="3" stroke-dasharray="14 14" opacity=".5"/><path d="M0 640L-90 600L-70 640L-90 680Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M-70 640L0 640" stroke="#111" stroke-width="3"/></g>`,
+  neon:()=>`<rect class="w" width="1600" height="900" fill="#ff3355" opacity=".07"/>
+    <g class="w" font-family="'Tilt Neon',sans-serif" font-size="110" text-anchor="middle" fill="none"><text x="800" y="170" stroke="#ff4fd8" stroke-width="14" opacity=".25">${esc(t("Fast geschafft!"))}</text><text x="800" y="170" stroke="#ff9cf0" stroke-width="4">${esc(t("Fast geschafft!"))}</text></g>
+    <g class="egg fly" style="--t:22s" fill="none" stroke="#3cf0ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-60 830q-10-60 40-70h70q40 0 45 70M-45 830v20M30 830v20M-60 780q-50-10-40-60"/><circle cx="70" cy="735" r="30"/><path d="M48 715l-6-30 22 16M92 715l6-30-22 16"/></g>`,
+  cyber:()=>`<g class="w">${Array.from({length:16},(_,i)=>{const x=i*100+10,h=80+((i*53)%170);return `<rect x="${x}" y="${600-h}" width="80" height="${h}" fill="#140630"/>${Array.from({length:Math.floor(h/30)},(_,j)=>`<rect x="${x+12+(j%2)*30}" y="${600-h+12+j*28}" width="14" height="8" fill="${j%3?"#ff2a6d":"#05d9e8"}" opacity=".8"/>`).join("")}`}).join("")}</g>
+    <g class="egg fly" style="--t:10s;--dy:60px"><path d="M-260 260h-140" stroke="#ff2a6d" stroke-width="6" opacity=".6"/><rect x="-260" y="240" width="160" height="40" rx="18" fill="#7b61ff"/><path d="M-230 240q40-36 90 0z" fill="#05d9e8" opacity=".85"/><circle cx="-110" cy="262" r="7" fill="#f9f002"/></g>`,
+  steam:()=>`<g class="egg fly" style="--t:26s;--dy:30px"><ellipse cx="-200" cy="170" rx="150" ry="58" fill="#b5523b"/><path d="M-350 170h300M-330 140h260M-330 200h260" stroke="#8a3b2a" stroke-width="5"/><path d="M-240 228h80l-10 30h-60z" fill="#c8873e"/><path d="M-200 228v-6M-170 228v-6M-230 228v-6" stroke="#5a3f28" stroke-width="4"/><path d="M-350 170l-30-26v52z" fill="#8a3b2a"/></g>`,
+  fantasy:()=>`<g class="egg flyl" style="--t:17s;--dy:-40px" fill="#081510"><path d="M1700 240q60-30 130-10l40-20-10 30q30 10 60 0-40 40-100 30-70 10-120-30z"/><path d="M1780 230l-60-110 120 90zM1800 230l40-120 30 120z"/><path d="M1880 260q60 20 110-20-20 50-100 40z"/><circle cx="1712" cy="236" r="4" fill="#ff6a3d"/></g>`,
+  magie:()=>`<g class="egg fly" style="--t:15s;--dy:-80px" fill="#0b0618"><path d="M-260 300l230-14" stroke="#7a5236" stroke-width="7" stroke-linecap="round"/><path d="M-260 300l-60-24v52z" fill="#c9a26b"/><path d="M-120 292l20-80 34 74z"/><path d="M-110 214l-36-12 66-10z"/><path d="M-120 290q-40 20-80 6 40-30 60-40z"/></g>`,
+  anim:()=>`<g class="egg rise"><g transform="translate(220 360)"><path d="M0 -150c-80 0-110 60-110 110 0 60 70 100 90 130h40c20-30 90-70 90-130 0-50-30-110-110-110z" fill="#e9746a"/><path d="M0-150c-30 0-45 60-45 110 0 60 25 100 35 130h20c10-30 35-70 35-130 0-50-15-110-45-110z" fill="#f6b74a"/><path d="M-20 90l-6 40M20 90l6 40" stroke="#6b4a2b" stroke-width="3"/><rect x="-28" y="128" width="56" height="34" rx="5" fill="#8a5a32"/></g></g>`,
+  winter:()=>`<g class="egg flyl" style="--t:16s;--dy:-60px" fill="#f4f9ff"><path d="M1700 200q40 30 110 0l20 20h-150z"/><path d="M1690 222h170" stroke="#f4f9ff" stroke-width="5"/><path d="M1740 200q10-30 40-30t30 30z" fill="#ff4d6d"/><path d="M1600 190h100" stroke="#f4f9ff" stroke-width="2"/>${[0,60].map(o=>`<g transform="translate(${1540-o} 175)"><ellipse cx="0" cy="0" rx="28" ry="12"/><path d="M-22 8l-6 26M-10 10l-2 26M14 10l4 26M24 6l8 26M24-6l14-16 8 8 10-14M26-8l-4-14"/><path d="M-22 8l-6 26M-10 10l-2 26M14 10l4 26M24 6l8 26" stroke="#f4f9ff" stroke-width="4"/><path d="M28-6l14-16M38-22l6-14M38-22l12-6" stroke="#f4f9ff" stroke-width="3"/></g>`).join("")}<circle cx="1478" cy="168" r="5" fill="#ff4d6d"/></g>`,
+  fruehling:()=>`<g class="egg draw" fill="none" stroke-width="16">${["#e5484d","#ff9f40","#ffd84d","#4caf50","#5ab4dc","#8e6bd8"].map((c,i)=>`<path pathLength="1" stroke="${c}" d="M${980+i*16} 720a${300-i*16} ${300-i*16} 0 0 1 ${2*(300-i*16)} 0"/>`).join("")}</g>
+    <g class="egg fly" style="--t:18s"><g class="hop"><ellipse cx="0" cy="800" rx="34" ry="24" fill="#fff"/><circle cx="28" cy="782" r="16" fill="#fff"/><ellipse cx="26" cy="752" rx="6" ry="20" fill="#fff"/><ellipse cx="38" cy="754" rx="6" ry="20" fill="#fff"/><circle cx="-32" cy="796" r="9" fill="#fff"/><circle cx="34" cy="780" r="3" fill="#1f3d26"/></g></g>`,
+  sommer:()=>`<g class="egg jump"><g transform="translate(560 560)"><path d="M0 0q60-50 140-20 20 10 40 30-30 0-50-8-50 30-110 18 10 20 0 40-20-30-20-30-30 10-60 0 20-10 30-30z" fill="#4a7f9e"/><path d="M70-38l10-30 16 34z" fill="#4a7f9e"/><circle cx="150" cy="0" r="4" fill="#111"/></g></g><path d="M0 760C400 730 900 740 1600 770V900H0Z" fill="#f3d9a0"/><path d="M0 820C500 800 1100 810 1600 830V900H0Z" fill="#e9c784"/>`,
+  herbst:()=>`<g class="egg fly" style="--t:26s"><path d="M-70 800a70 46 0 0 1 120 0z" fill="#6b4a2b"/><path d="M-66 790l10-30 10 26 10-34 10 32 12-36 10 34 12-30 8 32 10-24 6 30" fill="none" stroke="#3d2a18" stroke-width="6" stroke-linejoin="round"/><path d="M48 800q30-4 44 6-22 8-44 4z" fill="#c9a07a"/><circle cx="92" cy="804" r="5" fill="#111"/><circle cx="62" cy="794" r="3.5" fill="#111"/></g>`
+};
+function scene(){const f=SCENES[S.style],e=EGGS[S.style];$("deco").innerHTML=(f||e)?`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${f?f():""}${e?e():""}</svg>`:""}
 
 /* ---------- Zustand ---------- */
 const P=(name,kind,min,task)=>({name,kind,min,task:task||""});
@@ -539,7 +582,7 @@ let plans=store.get("plans",null);
 if(!Array.isArray(plans)||!plans.length){plans=LANG==="en"?[0,1,5,15].map(i=>methodPlan(METHODS[i])):JSON.parse(JSON.stringify(DEFAULT_PLANS));const old=store.get("seq",null);if(Array.isArray(old)&&old.length)plans.unshift({name:"Mein Ablauf",seq:old.map(o=>P(o.name,o.kind,o.min))})}
 const S={
   mode:"sequence",style:store.get("style","tafel"),tone:store.get("tone","dreiklang"),vol:store.get("vol",70),
-  vis:store.get("vis","field"),snd:store.get("snd",true),pre:store.get("pre",true),auto:store.get("auto",true),wake:store.get("wake",true),
+  vis:store.get("vis","field"),snd:store.get("snd",true),pre:store.get("pre",true),endMs:store.get("endMs",60000),sway:store.get("sway",true),eggs:store.get("eggs",true),auto:store.get("auto",true),wake:store.get("wake",true),
   plans,pi:Math.min(store.get("pi",0),plans.length-1),
   pauseMs:10*60000,pauseUntil:"",examMin:store.get("examMin",90),examNote:store.get("examNote",t("Hilfsmittel: Taschenrechner, Formelsammlung")),calm:store.get("calm",true),examStart:0,prevLeft:0,
   classes:store.get("classes",[{name:"Beispielklasse 7b",names:["Emma","Noah","Mia","Ben","Hannah","Paul","Lea","Finn","Sofia","Elias","Lina","Leon","Marie","Luis","Emilia","Jonas","Lena","Felix","Clara","Anton","Ida","Mats","Mila","Theo"]}]),
@@ -584,7 +627,7 @@ function toggle(){
 function addMin(d){
   if(S.mode==="stopwatch")return;
   const r=Math.max(0,remaining()+d*60000);S.dur=Math.max(S.dur+d*60000,r,60000);
-  if(S.running)S.endAt=Date.now()+r;else S.left=r;S.done=false;if(r>60000)S.warned=false;render();
+  if(S.running)S.endAt=Date.now()+r;else S.left=r;S.done=false;if(r>S.endMs)S.warned=false;render();
 }
 function reset(){
   S.running=false;S.done=false;S.swAcc=0;S.laps=[];S.warned=false;
@@ -596,7 +639,7 @@ function tick(){
   if(S.running&&isTimer()){
     const r=remaining();
     if(S.mode==="exam"){for(const m of [30,15,10,5])if(S.prevLeft>m*60000&&r<=m*60000&&S.dur>m*60000+30000){banner(tf("Noch {m} Minuten",{m}));if(S.snd&&audio())note(880,actx.currentTime+.03,1.2,"sine",.18)}S.prevLeft=r}
-    if(!S.warned&&r<=60000&&r>0&&S.dur>90000){S.warned=true;preChime()}
+    if(!S.warned&&S.endMs&&r<=S.endMs&&r>0&&S.dur>S.endMs*1.5){S.warned=true;preChime()}
     if(r<=0){
       chime();
       if(S.mode==="sequence"&&S.auto&&S.idx<S.seq.length-1){setPhase(S.idx+1,true);return}
@@ -643,7 +686,7 @@ function draw(){
   const frac=sw?(ms%60000)/60000:(S.dur?ms/S.dur:0);
   $("field").style.width=(frac*100).toFixed(2)+"%";
   if(S.vis!=="field")paintVis(frac,sw);
-  st.classList.toggle("warn",!sw&&S.running&&ms<=60000&&ms>0&&!(S.mode==="exam"&&S.calm));
+  st.classList.toggle("warn",!sw&&S.running&&S.endMs>0&&ms<=S.endMs&&ms>0&&!(S.mode==="exam"&&S.calm));
   st.classList.toggle("done",S.done);
   let sub="";
   if(sw)sub=t(S.running?"Stoppuhr läuft":(ms?"angehalten":"Bereit"));
@@ -663,7 +706,7 @@ function draw(){
 
 function render(){
   if(document.body.dataset.style!==S.style){document.body.dataset.style=S.style;scene()}
-  document.body.classList.toggle("run",S.running);
+  document.body.classList.toggle("run",S.running);document.body.classList.toggle("sway",S.sway);document.body.classList.toggle("eggs",S.eggs);
   for(const b of $("modes").querySelectorAll("[data-m]"))b.setAttribute("aria-pressed",b.dataset.m===S.mode);
   const seq=S.mode==="sequence",sw=S.mode==="stopwatch",cd=S.mode==="countdown",tool=isTool();
   $("strip").classList.toggle("hide",!seq);$("chips").classList.toggle("hide",!cd);$("cust").classList.toggle("hide",!cd);$("laps").classList.toggle("hide",!sw||!S.laps.length);
@@ -707,7 +750,9 @@ function paintSettings(){
   for(const b of $("visSel").children)b.setAttribute("aria-pressed",b.dataset.v===S.vis);
   $("styleGrid").innerHTML=STYLES.map(([id,n])=>`<button class="sty" data-style="${id}" data-s="${id}" aria-pressed="${id===S.style}"><span class="d">05:00</span><span class="n">${t(n)}</span><span class="sw">${[1,2,3,4,5].map(i=>`<i style="background:var(--c${i})"></i>`).join("")}</span></button>`).join("");
   $("toneList").innerHTML=Object.entries(TONES).map(([id,[n]])=>`<div class="tone"><label><input type="radio" name="tone" value="${id}" ${id===S.tone?"checked":""}> ${t(n)}</label><button data-play="${id}" aria-label="${t(n)}">▶ ${t("Anhören")}</button></div>`).join("");
-  $("snd").checked=S.snd;$("pre").checked=S.pre;$("auto").checked=S.auto;$("wake").checked=S.wake;$("vol").value=S.vol;
+  $("snd").checked=S.snd;$("pre").checked=S.pre;$("auto").checked=S.auto;$("wake").checked=S.wake;$("vol").value=S.vol;$("sway").checked=S.sway;$("eggs").checked=S.eggs;
+  for(const b of $("endSel").children)b.setAttribute("aria-pressed",+b.dataset.e*1000===S.endMs);
+  for(const id of ["pre","sway","eggs","demo"])$(id).disabled=!S.endMs;
 }
 function openSettings(){paintSettings();$("set").showModal()}
 const ORIG=new WeakMap(),ORIGA=new WeakMap();
@@ -715,7 +760,7 @@ function applyLang(){
   document.documentElement.lang=LANG;
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
   while(n=w.nextNode()){
-    if(n.parentElement.closest("script,style,#alt,#strip,#chips,#laps,#pRandom,#styleGrid,#toneList,#rows,#digits,#sub,#phase,#task,#banner,#toast,#planSel,#mSel,#cSel"))continue;
+    if(n.parentElement.closest("script,style,#alt,#strip,#chips,#laps,#pRandom,#styleGrid,#toneList,#rows,#digits,#sub,#phase,#task,#banner,#toast,#planSel,#mSel,#cSel,#pSum"))continue;
     let o=ORIG.get(n);if(o===undefined){o=n.nodeValue;ORIG.set(n,o)}
     const k=o.trim();n.nodeValue=LANG==="en"&&EN[k]?o.replace(k,EN[k]):o;
   }
@@ -725,13 +770,16 @@ function applyLang(){
     for(const a in o)el.setAttribute(a,t(o[a]));
   }
 }
-$("langSel").onclick=e=>{const b=e.target.closest("[data-l]");if(!b||b.dataset.l===LANG)return;LANG=b.dataset.l;store.set("lang",LANG);applyLang();paintSettings();renderVis();if(S.mode==="noise")renderNoise();render()};
+$("langSel").onclick=e=>{const b=e.target.closest("[data-l]");if(!b||b.dataset.l===LANG)return;LANG=b.dataset.l;store.set("lang",LANG);applyLang();paintSettings();renderVis();if(S.mode==="noise")renderNoise();scene();render()};
 $("visSel").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;S.vis=b.dataset.v;store.set("vis",S.vis);renderVis();draw();for(const x of $("visSel").children)x.setAttribute("aria-pressed",x.dataset.v===S.vis)};
 $("styleGrid").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;S.style=b.dataset.s;store.set("style",S.style);render();for(const x of $("styleGrid").children)x.setAttribute("aria-pressed",x.dataset.s===S.style)};
 $("toneList").onchange=e=>{if(e.target.name==="tone"){S.tone=e.target.value;store.set("tone",S.tone);play(S.tone)}};
 $("toneList").onclick=e=>{const b=e.target.closest("[data-play]");if(b)play(b.dataset.play)};
 $("snd").onchange=e=>{S.snd=e.target.checked;store.set("snd",S.snd)};
 $("pre").onchange=e=>{S.pre=e.target.checked;store.set("pre",S.pre);if(S.pre)preChime()};
+$("endSel").onclick=e=>{const b=e.target.closest("[data-e]");if(!b)return;S.endMs=+b.dataset.e*1000;store.set("endMs",S.endMs);S.warned=remaining()<=S.endMs;paintSettings();draw()};
+$("sway").onchange=e=>{S.sway=e.target.checked;store.set("sway",S.sway);render()};
+$("eggs").onchange=e=>{S.eggs=e.target.checked;store.set("eggs",S.eggs);render()};
 $("auto").onchange=e=>{S.auto=e.target.checked;store.set("auto",S.auto)};
 $("wake").onchange=e=>{S.wake=e.target.checked;store.set("wake",S.wake);wakeLock()};
 $("vol").oninput=e=>{S.vol=+e.target.value;store.set("vol",S.vol);if(master)master.gain.value=(S.vol/100)**1.5};
@@ -740,7 +788,7 @@ $("setOk").onclick=()=>$("set").close();
 $("demo").onclick=()=>{
   $("set").close();audio();
   if(S.mode==="stopwatch"){S.mode="countdown";S.swAcc=0}
-  S.done=false;S.warned=true;S.dur=Math.max(S.dur,120000);S.endAt=Date.now()+62000;S.running=true;render();
+  if(!S.endMs)return;S.done=false;S.warned=true;S.dur=Math.max(S.dur,S.endMs*2);S.endAt=Date.now()+S.endMs+2000;S.running=true;render();
 };
 
 /* ---------- Abläufe und Vorlagen ---------- */
@@ -755,7 +803,17 @@ function openEditor(){
     <button aria-label="${t("Nach oben")}" data-mv="-1" ${i?"":"disabled"}>↑</button>
     <button aria-label="${t("Nach unten")}" data-mv="1" ${i<n-1?"":"disabled"}>↓</button>
     <button aria-label="${t("Phase löschen")}" data-del ${n>1?"":"disabled"}>✕</button>
-    <input class="t" aria-label="${t("Arbeitsauftrag")}" placeholder="${t("Arbeitsauftrag (optional, wird groß angezeigt)")}" value="${esc(p.task||"")}" data-f="task"></div>`).join("")};
+    <input class="t" aria-label="${t("Arbeitsauftrag")}" placeholder="${t("Arbeitsauftrag (optional, wird groß angezeigt)")}" value="${esc(p.task||"")}" data-f="task"></div>`).join("");paintTot()};
+  const sum=()=>rows().reduce((a,q)=>a+q.min,0);
+  const paintTot=()=>{const g=sum(),z=draft[cur].target;if(document.activeElement!==$("pTot"))$("pTot").value=z||g;
+    $("pSum").textContent=z&&z!==g?tf("Summe der Phasen: {g} min · Ziel {z} min",{g,z}):tf("Summe der Phasen: {g} min",{g});
+    const o=$("planSel").options[cur];if(o)o.textContent=`${draft[cur].name||t("Ohne Namen")} (${g} min)`};
+  const fit=T=>{const s=rows(),n=s.length;T=Math.max(n,Math.min(600,Math.round(T)||n));const g=sum();
+    const raw=s.map(q=>q.min*T/g),m=raw.map(x=>Math.max(1,Math.floor(x)));let d=T-m.reduce((a,b)=>a+b,0);
+    const ord=raw.map((x,i)=>[x-Math.floor(x),i]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+    for(let k=0;d>0;k++,d--)m[ord[k%n]]++;
+    while(d<0){let j=m.indexOf(Math.max(...m));if(m[j]<=1)break;m[j]--;d++}
+    s.forEach((q,i)=>q.min=Math.min(180,m[i]));draft[cur].target=T;$("pTot").value=T;paint()};
   const all=()=>{paintPlans();paint()};
   all();
   $("planSel").onchange=e=>{cur=+e.target.value;all()};
@@ -766,7 +824,10 @@ function openEditor(){
   $("pDup").onclick=()=>{const c=JSON.parse(JSON.stringify(draft[cur]));c.name+=t(" (Kopie)");draft.splice(cur+1,0,c);cur++;all()};
   $("pDel").onclick=()=>{if(draft.length<2)return;draft.splice(cur,1);cur=Math.max(0,cur-1);all()};
   $("rows").oninput=e=>{const r=e.target.closest(".row");if(!r)return;const p=rows()[r.dataset.i],f=e.target.dataset.f;if(!f)return;p[f]=f==="min"?Math.max(1,Math.min(180,+e.target.value||1)):e.target.value};
-  $("rows").onchange=$("rows").oninput;
+  $("rows").onchange=e=>{$("rows").oninput(e);paintTot()};
+  $("pFit").onclick=()=>fit(+$("pTot").value);
+  $("pTot").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();fit(+$("pTot").value)}};
+  for(const b of document.querySelectorAll("[data-tot]"))b.onclick=()=>fit(+b.dataset.tot);
   $("rows").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.closest(".row").dataset.i,s=rows();
     if(b.hasAttribute("data-del")&&s.length>1)s.splice(i,1);
     else if(b.dataset.mv){const j=i+ +b.dataset.mv;if(j<0||j>=s.length)return;[s[i],s[j]]=[s[j],s[i]]}
