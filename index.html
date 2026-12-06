@@ -145,14 +145,17 @@ dialog h3{margin:22px 0 10px;font:700 19px/1.2 var(--df)}
 .row button,.dlgb button,.tone button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 14px}
 .dlgb{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:18px}
 .dlgb .ok{background:var(--ink);color:var(--bg);font-weight:700}
-.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
-.sty{position:relative;border:2px solid transparent;border-radius:14px;padding:12px;text-align:left;background:var(--bg);color:var(--ink);overflow:hidden;min-height:112px;box-shadow:0 0 0 1px var(--line)}
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}
+.sty{position:relative;border:2px solid transparent;border-radius:14px;padding:12px;text-align:left;background:var(--bg);color:var(--ink);overflow:hidden;min-height:0;padding:7px 9px;box-shadow:0 0 0 1px var(--line)}
 .sty[aria-pressed=true]{border-color:var(--c1);box-shadow:0 0 0 3px var(--c1)}
-.sty .d{display:block;font:600 34px/1.05 var(--df);text-shadow:var(--glow,none);--cur:var(--c1)}
-.sty .n{display:block;font:600 15px/1.2 var(--tf);margin-top:4px}
-.sty .sw{display:flex;gap:4px;margin-top:8px}
-.sty .sw i{width:16px;height:16px;border-radius:50%}
-.tones{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.sty .d{display:block;font:600 22px/1.05 var(--df);text-shadow:var(--glow,none);--cur:var(--c1)}
+.sty .n{display:block;font:600 13px/1.2 var(--tf);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sty .sw{display:flex;gap:3px;margin-top:4px}
+.sty .sw i{width:10px;height:10px;border-radius:50%}
+.tones{display:flex;flex-wrap:wrap;gap:6px}
+.tchip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px var(--tf)}
+.tchip::before{content:"♪ ";opacity:.6}
+.tchip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tone{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;background:var(--panel)}
 .tone label{flex:1;display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
 .tone input{width:20px;height:20px;accent-color:var(--c1)}
@@ -611,8 +614,8 @@ const METHODS=[
 const methodPlan=m=>({name:LANG==="en"?m.en:m.de,seq:m.ph.map(q=>P(LANG==="en"?q.en:q.de,q.kind,q.min,LANG==="en"?q.ten:q.tde))});
 
 const DEFAULT_PLANS=[
-  {name:"Beispielstunde",seq:[P("Einstieg: Bildimpuls","plenum",5,"Was fällt dir auf dem Bild auf? Sammelt Ideen."),P("Einzelarbeit","einzel",5,"Lies den Text S. 42 und markiere drei Schlüsselbegriffe."),P("Partnerarbeit","partner",10,"Vergleicht eure Begriffe und einigt euch auf eine Definition."),P("Gruppenpuzzle","gruppe",15,"Erklärt euch gegenseitig eure Expertenthemen."),P("Sicherung im Plenum","plenum",8,"Ergebnisse vorstellen, Tafelbild ergänzen.")]},
   {name:"Think – Pair – Share",seq:[P("Think","einzel",3,"Denke allein über die Frage nach und notiere Stichpunkte."),P("Pair","partner",4,"Tauscht euch zu zweit aus."),P("Share","plenum",5,"Teilt eure Ideen mit der Klasse.")]},
+  {name:"Beispielstunde",seq:[P("Einstieg: Bildimpuls","plenum",5,"Was fällt dir auf dem Bild auf? Sammelt Ideen."),P("Einzelarbeit","einzel",5,"Lies den Text S. 42 und markiere drei Schlüsselbegriffe."),P("Partnerarbeit","partner",10,"Vergleicht eure Begriffe und einigt euch auf eine Definition."),P("Gruppenpuzzle","gruppe",15,"Erklärt euch gegenseitig eure Expertenthemen."),P("Sicherung im Plenum","plenum",8,"Ergebnisse vorstellen, Tafelbild ergänzen.")]},
   {name:"Gruppenpuzzle",seq:[P("Expertentext lesen","einzel",10),P("Expertengruppe","gruppe",15,"Klärt Fragen und bereitet eure Erklärung vor."),P("Stammgruppe","gruppe",15,"Jede Person erklärt ihr Thema."),P("Sicherung","plenum",10)]},
   {name:"Stationenlernen (4 Stationen)",seq:[P("Station 1","gruppe",10),P("Wechseln","pause",1,"Aufräumen und zur nächsten Station gehen."),P("Station 2","gruppe",10),P("Wechseln","pause",1),P("Station 3","gruppe",10),P("Wechseln","pause",1),P("Station 4","gruppe",10),P("Reflexion","plenum",5)]},
   {name:"Doppelstunde mit Pause",seq:[P("Einstieg","plenum",10),P("Erarbeitung I","einzel",20),P("Austausch","partner",10),P("Pause","pause",5,"Kurz lüften und bewegen."),P("Erarbeitung II","gruppe",25),P("Präsentation","plenum",15),P("Abschluss","plenum",5)]}
@@ -620,7 +623,7 @@ const DEFAULT_PLANS=[
 let plans=store.get("plans",null);
 if(!Array.isArray(plans)||!plans.length){plans=LANG==="en"?[0,1,5,15].map(i=>methodPlan(METHODS[i])):JSON.parse(JSON.stringify(DEFAULT_PLANS));const old=store.get("seq",null);if(Array.isArray(old)&&old.length)plans.unshift({name:"Mein Ablauf",seq:old.map(o=>P(o.name,o.kind,o.min))})}
 const S={
-  mode:"sequence",style:store.get("style","tafel"),tone:store.get("tone","dreiklang"),vol:store.get("vol",70),
+  mode:"countdown",style:store.get("style","papier"),tone:store.get("tone","dreiklang"),vol:store.get("vol",70),
   vis:store.get("vis","field"),snd:store.get("snd",true),pre:store.get("pre",true),endMs:store.get("endMs",60000),sway:store.get("sway",true),eggs:store.get("eggs",false),auto:store.get("auto",true),wake:store.get("wake",true),
   plans,pi:Math.min(store.get("pi",0),plans.length-1),
   pauseMs:10*60000,pauseUntil:"",examMin:store.get("examMin",90),examNote:store.get("examNote",t("Hilfsmittel: Taschenrechner, Formelsammlung")),calm:store.get("calm",true),examStart:0,prevLeft:0,
@@ -786,7 +789,7 @@ function paintSettings(){
   for(const b of $("langSel").children)b.setAttribute("aria-pressed",b.dataset.l===LANG);
   for(const b of $("visSel").children)b.setAttribute("aria-pressed",b.dataset.v===S.vis);
   $("styleGrid").innerHTML=STYLES.map(([id,n])=>`<button class="sty" data-style="${id}" data-s="${id}" aria-pressed="${id===S.style}"><span class="d">05:00</span><span class="n">${t(n)}</span><span class="sw">${[1,2,3,4,5].map(i=>`<i style="background:var(--c${i})"></i>`).join("")}</span></button>`).join("");
-  $("toneList").innerHTML=Object.entries(TONES).map(([id,[n]])=>`<div class="tone"><label><input type="radio" name="tone" value="${id}" ${id===S.tone?"checked":""}> ${t(n)}</label><button data-play="${id}" aria-label="${t(n)}">▶ ${t("Anhören")}</button></div>`).join("");
+  $("toneList").innerHTML=Object.entries(TONES).map(([id,[n]])=>`<button class="tchip" data-t="${id}" aria-pressed="${id===S.tone}">${t(n)}</button>`).join("");
   $("snd").checked=S.snd;$("pre").checked=S.pre;$("auto").checked=S.auto;$("wake").checked=S.wake;$("vol").value=S.vol;$("sway").checked=S.sway;$("eggs").checked=S.eggs;
   for(const b of $("endSel").children)b.setAttribute("aria-pressed",+b.dataset.e*1000===S.endMs);
   for(const id of ["pre","sway","eggs","demo"])$(id).disabled=!S.endMs;
@@ -810,8 +813,7 @@ function applyLang(){
 $("langSel").onclick=e=>{const b=e.target.closest("[data-l]");if(!b||b.dataset.l===LANG)return;LANG=b.dataset.l;store.set("lang",LANG);applyLang();paintSettings();renderVis();if(S.mode==="noise")renderNoise();scene();render()};
 $("visSel").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;S.vis=b.dataset.v;store.set("vis",S.vis);renderVis();draw();for(const x of $("visSel").children)x.setAttribute("aria-pressed",x.dataset.v===S.vis)};
 $("styleGrid").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;S.style=b.dataset.s;store.set("style",S.style);render();for(const x of $("styleGrid").children)x.setAttribute("aria-pressed",x.dataset.s===S.style)};
-$("toneList").onchange=e=>{if(e.target.name==="tone"){S.tone=e.target.value;store.set("tone",S.tone);play(S.tone)}};
-$("toneList").onclick=e=>{const b=e.target.closest("[data-play]");if(b)play(b.dataset.play)};
+$("toneList").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;S.tone=b.dataset.t;store.set("tone",S.tone);play(S.tone);for(const x of $("toneList").children)x.setAttribute("aria-pressed",x===b)};
 $("snd").onchange=e=>{S.snd=e.target.checked;store.set("snd",S.snd)};
 $("pre").onchange=e=>{S.pre=e.target.checked;store.set("pre",S.pre);if(S.pre)preChime()};
 $("endSel").onclick=e=>{const b=e.target.closest("[data-e]");if(!b)return;S.endMs=+b.dataset.e*1000;store.set("endMs",S.endMs);S.warned=remaining()<=S.endMs;paintSettings();draw()};
